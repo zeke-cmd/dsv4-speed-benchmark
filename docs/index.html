@@ -3,189 +3,530 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DeepSeek V4.1 Flash — Inference Speed Benchmark</title>
+<title>DeepSeek V4.1 Flash: Inference Speed Benchmark</title>
 <style>
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-         max-width: 960px; margin: 2rem auto; padding: 0 1.25rem; color: #1a1a1a; line-height: 1.55; }
-  h1 { font-size: 1.7rem; margin-bottom: 0.2rem; }
-  h2 { font-size: 1.25rem; margin-top: 2.2rem; border-bottom: 1px solid #ddd; padding-bottom: 0.25rem; }
-  h3 { font-size: 1.05rem; margin-top: 1.4rem; }
-  .date { color: #555; margin-top: 0; }
-  table { border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; width: 100%; }
-  th, td { border: 1px solid #ccc; padding: 0.35rem 0.6rem; }
-  th { background: #f4f4f4; text-align: left; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: #f5f6f8; color: #22293a;
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  .accent { height: 3px; background: linear-gradient(90deg, #3d74d9, #1f9d61 50%, #e08a00); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px 72px; }
+  .hero { padding: 44px 0 6px; }
+  .eyebrow { margin: 0 0 10px; font-size: 12.5px; font-weight: 600; letter-spacing: .08em;
+             text-transform: uppercase; color: #6b7383; }
+  h1 { margin: 0 0 10px; font-size: clamp(1.65rem, 3.2vw, 2.15rem); line-height: 1.2; letter-spacing: -0.02em; }
+  .sub { margin: 0; max-width: 54em; color: #565e6e; }
+  .toc { margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .toc a { font-size: 13px; font-weight: 500; color: #3c4352; text-decoration: none; background: #fff;
+           border: 1px solid #e2e5ec; border-radius: 999px; padding: 4px 12px; }
+  .toc a:hover { border-color: #b9c2d4; background: #fafbfe; }
+
+  section { margin-top: 46px; }
+  h2 { margin: 0 0 6px; font-size: 1.32rem; letter-spacing: -0.01em; }
+  .lede { margin: 0 0 16px; color: #565e6e; max-width: 62em; }
+  .lede code, .sub code { background: #eef0f5; border-radius: 4px; padding: .08em .35em; font-size: .86em; }
+  p { margin: 0 0 12px; }
+  li { margin: 5px 0; }
+  a { color: #2b5cb8; }
+  code { background: #eef0f5; border-radius: 4px; padding: .08em .35em; font-size: .86em; }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 20px 0 4px; }
+  .stat { background: #fff; border: 1px solid #e4e7ee; border-radius: 12px; padding: 14px 16px 12px; }
+  .stat .k { font-size: 11.5px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: #7a8194; }
+  .stat .v { margin-top: 3px; font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums;
+             letter-spacing: -0.01em; }
+  .stat .who { font-size: 13.5px; color: #3c4352; font-weight: 600; }
+  .stat .note { font-size: 12.5px; color: #7a8194; margin-top: 3px; line-height: 1.45; }
+  .v.c-normal { color: #2b5cb8; } .v.c-fast { color: #14724a; } .v.c-ultrafast { color: #9c5f00; }
+
+  .card { background: #fff; border: 1px solid #e4e7ee; border-radius: 12px; }
+  .card + .card { margin-top: 14px; }
+  .chartcard { padding: 16px 18px 10px; }
+  .charttitle { font-size: 13px; font-weight: 600; color: #4a5364; margin: 0 0 10px; }
+  svg.chart { display: block; width: 100%; height: auto; }
+  .tablecard { padding: 4px 18px 12px; overflow-x: auto; }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; margin: 0 0 10px;
+            font-size: 12.5px; color: #565e6e; }
+  .legend .item { white-space: nowrap; }
+  .legend .sw { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 5px;
+                vertical-align: -1px; }
+  .legend .sw.fade { opacity: .38; }
+
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; margin: 6px 0 4px; }
+  caption { caption-side: top; text-align: left; font-size: 12.5px; color: #7a8194; padding: 10px 2px 8px;
+            font-weight: 600; }
+  th, td { padding: 7px 10px; text-align: left; border-bottom: 1px solid #edeff4; }
+  thead th { font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em;
+             color: #7a8194; border-bottom: 1px solid #d9dde6; white-space: nowrap; }
   td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
-  caption { caption-side: top; text-align: left; font-weight: 600; padding: 0.4rem 0; }
-  .muted { color: #555; }
-  code { background: #f4f4f4; padding: 0.1em 0.3em; border-radius: 3px; font-size: 0.88em; }
-  li { margin-bottom: 0.35rem; }
-  .top { background: #f0f7f0; }
+  tbody tr:hover td { background: #f8fafd; }
+  tr.top td { background: #f3f8f2; }
+  tr.top td:first-child { font-weight: 700; }
+  .badge { display: inline-block; padding: 1.5px 9px; border-radius: 999px; font-size: 11px; font-weight: 600;
+           letter-spacing: .02em; white-space: nowrap; }
+  .b-normal { background: #e9f0fc; color: #2b5cb8; }
+  .b-fast { background: #e3f5ec; color: #14724a; }
+  .b-ultrafast { background: #fdf1dc; color: #9c5f00; }
+
+  .callout { border: 1px solid #f0dfc0; border-left: 4px solid #e08a00; background: #fffaf1;
+             border-radius: 10px; padding: 13px 18px; margin-top: 16px; }
+  .footnote { font-size: 12.5px; color: #7a8194; margin: 8px 2px 0; }
+  .muted { color: #7a8194; }
+  ul.plain { margin: 0 0 12px; padding-left: 1.3em; }
+
+  footer { margin-top: 58px; padding-top: 18px; border-top: 1px solid #e4e7ee; color: #7a8194; font-size: 12.5px; }
+  @media (max-width: 760px) {
+    .stats { grid-template-columns: 1fr; }
+    .chartcard, .tablecard { padding-left: 10px; padding-right: 10px; }
+  }
 </style>
 </head>
 <body>
+<div class="accent"></div>
+<div class="wrap">
 
-<h1>DeepSeek V4.1 Flash — Inference Speed Benchmark</h1>
-<p class="date">Run date: 10 December 2026 &middot; Single-day snapshot, streaming, <code>temperature: 0</code></p>
+<header class="hero">
+  <p class="eyebrow">Streaming speed benchmark &middot; Single-day snapshot &middot; 10 December 2026</p>
+  <h1>DeepSeek V4.1 Flash: Inference Speed Benchmark</h1>
+  <p class="sub">How fast the same model streams from different providers and service tiers:
+  five OpenRouter fast-tagged routes, GMI's normal and ultrafast endpoints, ten standard OpenRouter routes,
+  and one direct provider API. Two shared prompts, medians over successful runs.</p>
+  <nav class="toc">
+    <a href="#overview">Overview</a>
+    <a href="#method">Method</a>
+    <a href="#ranking-1">Ranking 1</a>
+    <a href="#ranking-2">Ranking 2</a>
+    <a href="#head-to-head">Head to head</a>
+    <a href="#details">Detailed results</a>
+    <a href="#novel">Novel prompt test</a>
+    <a href="#notes">Notes</a>
+  </nav>
+</header>
 
-<h2>Overview</h2>
-<p>
-This is a small, honest speed comparison of <strong>DeepSeek V4.1 Flash</strong> served by different providers and service tiers:
-five OpenRouter fast-tagged routes (Together, Morph, Modal, Particle AI, Crusoe), GMI's normal and ultrafast endpoints,
-a requested-but-ineffective GMI <code>fast</code> service tier, ten standard (non-fast) OpenRouter routes, and one direct provider API.
-Every request used the same two shared prompts and settings; results are medians over successful runs.
-</p>
-<p>
-The two headline rankings below <strong>disagree, and the disagreement is the finding</strong>:
-</p>
-<ul>
-  <li>By <strong>end-to-end tok/s</strong> (how fast you actually have the whole answer), the OpenRouter fast routes lead; GMI ultrafast drops to 5th because it buffered ~5.3&nbsp;s before the first token on the explanation prompt.</li>
-  <li>By <strong>tok/s after the first token</strong> (steady-state generation), GMI ultrafast leads by a wide margin — but that metric overstates delivery for a provider that buffers and then sends the answer in a burst, which GMI ultrafast did on the explanation prompt.</li>
-  <li>GMI normal was the slowest tested route end-to-end (62.0&nbsp;tok/s average), roughly 6.7× slower than the fastest route.</li>
-</ul>
+<section id="overview">
+  <h2>Overview</h2>
+  <p class="lede">
+  This is a small, honest speed comparison of <strong>DeepSeek V4.1 Flash</strong> served by different providers and service tiers:
+  five OpenRouter fast-tagged routes (Together, Morph, Modal, Particle AI, Crusoe), GMI's normal and ultrafast endpoints,
+  a requested-but-ineffective GMI <code>fast</code> service tier, ten standard (non-fast) OpenRouter routes, and one direct provider API.
+  Every request used the same two shared prompts and settings; results are medians over successful runs.
+  </p>
+  <p class="lede">The two headline rankings below <strong>disagree, and the disagreement is the finding</strong>:</p>
+  <ul class="plain">
+    <li>By <strong>end-to-end tok/s</strong> (how fast you actually have the whole answer), the OpenRouter fast routes lead; GMI ultrafast drops to 5th because it buffered ~5.3&nbsp;s before the first token on the explanation prompt.</li>
+    <li>By <strong>tok/s after the first token</strong> (steady-state generation), GMI ultrafast leads by a wide margin, but that metric overstates delivery for a provider that buffers and then sends the answer in a burst, which GMI ultrafast did on the explanation prompt.</li>
+    <li>GMI normal was the slowest tested route end-to-end (62.0&nbsp;tok/s average), roughly 6.7× slower than the fastest route.</li>
+  </ul>
+  <div class="stats">
+    <div class="stat">
+      <div class="k">Fastest end-to-end</div>
+      <div class="v c-fast">417.1 tok/s</div>
+      <div class="who">OpenRouter: Together (fast)</div>
+      <div class="note">Average of the two shared-prompt medians.</div>
+    </div>
+    <div class="stat">
+      <div class="k">Fastest after the first token</div>
+      <div class="v c-ultrafast">1086.4 tok/s</div>
+      <div class="who">GMI ultrafast</div>
+      <div class="note">Buffered, then burst: only 287.9 tok/s end-to-end.</div>
+    </div>
+    <div class="stat">
+      <div class="k">Slowest tested end-to-end</div>
+      <div class="v c-normal">62.0 tok/s</div>
+      <div class="who">GMI normal</div>
+      <div class="note">Roughly 6.7× slower than the fastest route.</div>
+    </div>
+  </div>
+</section>
 
-<h2>Method (summary)</h2>
-<p>
-Two shared prompts, both <code>max_tokens: 256</code>, <code>temperature: 0</code>, streamed, reasoning disabled:
-a 180-word watch-escapement explanation (ends naturally) and a median-gap Python function (hit the 256-token cap on every run).
-Five runs per prompt per target (four for the ten standard OpenRouter routes and for the extra GMI test below).
-For each run: <strong>time to first token (TTFT)</strong>, <strong>tok/s after the first token</strong> = completion&nbsp;tokens&nbsp;/&nbsp;(total&nbsp;−&nbsp;TTFT),
-and <strong>end-to-end tok/s</strong> = completion&nbsp;tokens&nbsp;/&nbsp;total&nbsp;time.
-Each ranking below is the average of the two per-prompt medians.
-Full details, prompts, and caveats: <a href="https://github.com/puri-adityakumar/dsv4-speed-benchmark/blob/main/METHODS.md">METHODS.md</a>.
-</p>
-<p class="muted">
-Important caveat: <strong>tok/s after the first token overstates delivery when a provider buffers and then sends the answer in a burst.</strong>
-GMI ultrafast did that on the explanation prompt — four of five runs waited ~5.3–5.5&nbsp;s for the first token, then delivered nearly the whole ~200-token answer within ~0.3&nbsp;s.
-Read both rankings.
-</p>
+<section id="method">
+  <h2>Method (summary)</h2>
+  <p class="lede">
+  Two shared prompts, both <code>max_tokens: 256</code>, <code>temperature: 0</code>, streamed, reasoning disabled:
+  a 180-word watch-escapement explanation (ends naturally) and a median-gap Python function (hit the 256-token cap on every run).
+  Five runs per prompt per target (four for the ten standard OpenRouter routes and for the extra GMI test below).
+  For each run: <strong>time to first token (TTFT)</strong>, <strong>tok/s after the first token</strong> = completion&nbsp;tokens&nbsp;/&nbsp;(total&nbsp;−&nbsp;TTFT),
+  and <strong>end-to-end tok/s</strong> = completion&nbsp;tokens&nbsp;/&nbsp;total&nbsp;time.
+  Each ranking below is the average of the two per-prompt medians.
+  Full details, prompts, and caveats: <a href="https://github.com/puri-adityakumar/dsv4-speed-benchmark/blob/main/METHODS.md">METHODS.md</a>.
+  </p>
+</section>
 
-<h2>Ranking 1 — End-to-end median tok/s</h2>
-<p>Average of the two shared-prompt medians (completion tokens / total time), fastest to slowest.</p>
-<table>
-<caption>End-to-end tok/s, DeepSeek V4.1 Flash, 10 Dec 2026</caption>
-<thead><tr><th>#</th><th>Provider / route</th><th>Mode</th><th class="n">Escapement</th><th class="n">Median-gap</th><th class="n">Avg of medians</th><th class="n">Runs (e/g)</th></tr></thead>
-<tbody>
-<tr class="top"><td>1</td><td>OpenRouter: Together (fast)</td><td>fast</td><td class="n">286.0</td><td class="n">548.2</td><td class="n">417.1</td><td class="n">5 / 5</td></tr>
-<tr><td>2</td><td>OpenRouter: Morph (fast)</td><td>fast</td><td class="n">261.5</td><td class="n">544.5</td><td class="n">403.0</td><td class="n">5 / 5</td></tr>
-<tr><td>3</td><td>OpenRouter: Modal (fast)</td><td>fast</td><td class="n">343.6</td><td class="n">453.9</td><td class="n">398.7</td><td class="n">5 / 5</td></tr>
-<tr><td>4</td><td>OpenRouter: Particle AI (fast)</td><td>fast</td><td class="n">215.8</td><td class="n">403.9</td><td class="n">309.9</td><td class="n">5 / 5</td></tr>
-<tr><td>5</td><td>GMI ultrafast</td><td>ultrafast</td><td class="n">35.2</td><td class="n">540.7</td><td class="n">287.9</td><td class="n">5 / 5</td></tr>
-<tr><td>6</td><td>OpenRouter: Crusoe (fast)</td><td>fast</td><td class="n">213.3</td><td class="n">265.2</td><td class="n">239.2</td><td class="n">5 / 5</td></tr>
-<tr><td>7</td><td>OpenRouter: Mistral</td><td>normal</td><td class="n">139.5</td><td class="n">233.6</td><td class="n">186.6</td><td class="n">4 / 4</td></tr>
-<tr><td>8</td><td>Mistral (direct)</td><td>normal</td><td class="n">149.8</td><td class="n">223.1</td><td class="n">186.5</td><td class="n">5 / 5</td></tr>
-<tr><td>9</td><td>OpenRouter: Together</td><td>normal</td><td class="n">123.0</td><td class="n">204.1</td><td class="n">163.6</td><td class="n">4 / 4</td></tr>
-<tr><td>10</td><td>OpenRouter: Fireworks</td><td>normal</td><td class="n">114.1</td><td class="n">174.0</td><td class="n">144.0</td><td class="n">4 / 4</td></tr>
-<tr><td>11</td><td>OpenRouter: Relace</td><td>normal</td><td class="n">111.2</td><td class="n">172.2</td><td class="n">141.7</td><td class="n">4 / 4</td></tr>
-<tr><td>12</td><td>OpenRouter: River</td><td>normal</td><td class="n">91.9</td><td class="n">184.5</td><td class="n">138.2</td><td class="n">4 / 4</td></tr>
-<tr><td>13</td><td>OpenRouter: DeepInfra</td><td>normal</td><td class="n">83.3</td><td class="n">155.2</td><td class="n">119.3</td><td class="n">4 / 4</td></tr>
-<tr><td>14</td><td>OpenRouter: Modal</td><td>normal</td><td class="n">92.1</td><td class="n">137.5</td><td class="n">114.8</td><td class="n">2 / 4 †</td></tr>
-<tr><td>15</td><td>OpenRouter: Cohere</td><td>normal</td><td class="n">68.9</td><td class="n">141.9</td><td class="n">105.4</td><td class="n">4 / 4</td></tr>
-<tr><td>16</td><td>OpenRouter: Wafer</td><td>normal</td><td class="n">97.3</td><td class="n">111.7</td><td class="n">104.5</td><td class="n">4 / 4</td></tr>
-<tr><td>17</td><td>OpenRouter: ModelRun</td><td>normal</td><td class="n">63.1</td><td class="n">129.1</td><td class="n">96.1</td><td class="n">4 / 4</td></tr>
-<tr class="top"><td>18</td><td>GMI normal</td><td>normal</td><td class="n">49.2</td><td class="n">74.7</td><td class="n">62.0</td><td class="n">5 / 5</td></tr>
-</tbody>
-</table>
-<p class="muted">† Modal's standard OpenRouter endpoint returned HTTP 429 (rate-limited upstream) on 2 of 4 explanation runs; its escapement medians cover the 2 successful runs.</p>
+<section id="ranking-1">
+  <h2>Ranking 1: End-to-end median tok/s</h2>
+  <p class="lede">Average of the two shared-prompt medians (completion tokens / total time), fastest to slowest. Bar color is the serving mode.</p>
+  <div class="card chartcard">
+    <div class="legend">
+      <span class="item"><span class="sw" style="background:#3d74d9"></span>normal</span>
+      <span class="item"><span class="sw" style="background:#1f9d61"></span>fast</span>
+      <span class="item"><span class="sw" style="background:#e08a00"></span>ultrafast</span>
+    </div>
+    <svg class="chart" viewBox="0 0 920 506" role="img" aria-label="End-to-end median tok/s, average of the two shared-prompt medians, horizontal bars fastest to slowest, colored by mode" xmlns="http://www.w3.org/2000/svg">
+<line x1="240.0" y1="8" x2="240.0" y2="481" stroke="#e8ebf1" stroke-width="1"/>
+<text x="240.0" y="498" text-anchor="middle" font-size="11" fill="#5d6474">0</text>
+<line x1="383.5" y1="8" x2="383.5" y2="481" stroke="#e8ebf1" stroke-width="1"/>
+<text x="383.5" y="498" text-anchor="middle" font-size="11" fill="#5d6474">100</text>
+<line x1="527.0" y1="8" x2="527.0" y2="481" stroke="#e8ebf1" stroke-width="1"/>
+<text x="527.0" y="498" text-anchor="middle" font-size="11" fill="#5d6474">200</text>
+<line x1="670.4" y1="8" x2="670.4" y2="481" stroke="#e8ebf1" stroke-width="1"/>
+<text x="670.4" y="498" text-anchor="middle" font-size="11" fill="#5d6474">300</text>
+<line x1="813.9" y1="8" x2="813.9" y2="481" stroke="#e8ebf1" stroke-width="1"/>
+<text x="813.9" y="498" text-anchor="middle" font-size="11" fill="#5d6474">400</text>
+<line x1="240" y1="481" x2="900" y2="481" stroke="#c9ced8" stroke-width="1"/>
+<text x="900" y="498" text-anchor="end" font-size="11" fill="#5d6474">tok/s</text>
+<text x="228" y="20.0" text-anchor="end" font-size="12.5" fill="#3c4352">1. OpenRouter: Together (fast)</text>
+<rect x="240" y="8" width="598.4" height="16" rx="3" fill="#1f9d61"><title>OpenRouter: Together (fast): 417.1 tok/s (fast)</title></rect>
+<text x="845.4" y="20.0" font-size="11.5" fill="#5d6474">417.1</text>
+<text x="228" y="46.0" text-anchor="end" font-size="12.5" fill="#3c4352">2. OpenRouter: Morph (fast)</text>
+<rect x="240" y="34" width="578.2" height="16" rx="3" fill="#1f9d61"><title>OpenRouter: Morph (fast): 403.0 tok/s (fast)</title></rect>
+<text x="825.2" y="46.0" font-size="11.5" fill="#5d6474">403.0</text>
+<text x="228" y="72.0" text-anchor="end" font-size="12.5" fill="#3c4352">3. OpenRouter: Modal (fast)</text>
+<rect x="240" y="60" width="572.1" height="16" rx="3" fill="#1f9d61"><title>OpenRouter: Modal (fast): 398.7 tok/s (fast)</title></rect>
+<text x="819.1" y="72.0" font-size="11.5" fill="#5d6474">398.7</text>
+<text x="228" y="98.0" text-anchor="end" font-size="12.5" fill="#3c4352">4. OpenRouter: Particle AI (fast)</text>
+<rect x="240" y="86" width="444.6" height="16" rx="3" fill="#1f9d61"><title>OpenRouter: Particle AI (fast): 309.9 tok/s (fast)</title></rect>
+<text x="691.6" y="98.0" font-size="11.5" fill="#5d6474">309.9</text>
+<text x="228" y="124.0" text-anchor="end" font-size="12.5" fill="#3c4352">5. GMI ultrafast</text>
+<rect x="240" y="112" width="413.1" height="16" rx="3" fill="#e08a00"><title>GMI ultrafast: 287.9 tok/s (ultrafast)</title></rect>
+<text x="660.1" y="124.0" font-size="11.5" fill="#5d6474">287.9</text>
+<text x="228" y="150.0" text-anchor="end" font-size="12.5" fill="#3c4352">6. OpenRouter: Crusoe (fast)</text>
+<rect x="240" y="138" width="343.2" height="16" rx="3" fill="#1f9d61"><title>OpenRouter: Crusoe (fast): 239.2 tok/s (fast)</title></rect>
+<text x="590.2" y="150.0" font-size="11.5" fill="#5d6474">239.2</text>
+<text x="228" y="176.0" text-anchor="end" font-size="12.5" fill="#3c4352">7. OpenRouter: Mistral</text>
+<rect x="240" y="164" width="267.7" height="16" rx="3" fill="#3d74d9"><title>OpenRouter: Mistral: 186.6 tok/s (normal)</title></rect>
+<text x="514.7" y="176.0" font-size="11.5" fill="#5d6474">186.6</text>
+<text x="228" y="202.0" text-anchor="end" font-size="12.5" fill="#3c4352">8. Mistral (direct)</text>
+<rect x="240" y="190" width="267.6" height="16" rx="3" fill="#3d74d9"><title>Mistral (direct): 186.5 tok/s (normal)</title></rect>
+<text x="514.6" y="202.0" font-size="11.5" fill="#5d6474">186.5</text>
+<text x="228" y="228.0" text-anchor="end" font-size="12.5" fill="#3c4352">9. OpenRouter: Together</text>
+<rect x="240" y="216" width="234.7" height="16" rx="3" fill="#3d74d9"><title>OpenRouter: Together: 163.6 tok/s (normal)</title></rect>
+<text x="481.7" y="228.0" font-size="11.5" fill="#5d6474">163.6</text>
+<text x="228" y="254.0" text-anchor="end" font-size="12.5" fill="#3c4352">10. OpenRouter: Fireworks</text>
+<rect x="240" y="242" width="206.6" height="16" rx="3" fill="#3d74d9"><title>OpenRouter: Fireworks: 144.0 tok/s (normal)</title></rect>
+<text x="453.6" y="254.0" font-size="11.5" fill="#5d6474">144.0</text>
+<text x="228" y="280.0" text-anchor="end" font-size="12.5" fill="#3c4352">11. OpenRouter: Relace</text>
+<rect x="240" y="268" width="203.3" height="16" rx="3" fill="#3d74d9"><title>OpenRouter: Relace: 141.7 tok/s (normal)</title></rect>
+<text x="450.3" y="280.0" font-size="11.5" fill="#5d6474">141.7</text>
+<text x="228" y="306.0" text-anchor="end" font-size="12.5" fill="#3c4352">12. OpenRouter: River</text>
+<rect x="240" y="294" width="198.3" height="16" rx="3" fill="#3d74d9"><title>OpenRouter: River: 138.2 tok/s (normal)</title></rect>
+<text x="445.3" y="306.0" font-size="11.5" fill="#5d6474">138.2</text>
+<text x="228" y="332.0" text-anchor="end" font-size="12.5" fill="#3c4352">13. OpenRouter: DeepInfra</text>
+<rect x="240" y="320" width="171.1" height="16" rx="3" fill="#3d74d9"><title>OpenRouter: DeepInfra: 119.3 tok/s (normal)</title></rect>
+<text x="418.1" y="332.0" font-size="11.5" fill="#5d6474">119.3</text>
+<text x="228" y="358.0" text-anchor="end" font-size="12.5" fill="#3c4352">14. OpenRouter: Modal</text>
+<rect x="240" y="346" width="164.7" height="16" rx="3" fill="#3d74d9"><title>OpenRouter: Modal: 114.8 tok/s (normal)</title></rect>
+<text x="411.7" y="358.0" font-size="11.5" fill="#5d6474">114.8</text>
+<text x="228" y="384.0" text-anchor="end" font-size="12.5" fill="#3c4352">15. OpenRouter: Cohere</text>
+<rect x="240" y="372" width="151.2" height="16" rx="3" fill="#3d74d9"><title>OpenRouter: Cohere: 105.4 tok/s (normal)</title></rect>
+<text x="398.2" y="384.0" font-size="11.5" fill="#5d6474">105.4</text>
+<text x="228" y="410.0" text-anchor="end" font-size="12.5" fill="#3c4352">16. OpenRouter: Wafer</text>
+<rect x="240" y="398" width="150.0" height="16" rx="3" fill="#3d74d9"><title>OpenRouter: Wafer: 104.5 tok/s (normal)</title></rect>
+<text x="397.0" y="410.0" font-size="11.5" fill="#5d6474">104.5</text>
+<text x="228" y="436.0" text-anchor="end" font-size="12.5" fill="#3c4352">17. OpenRouter: ModelRun</text>
+<rect x="240" y="424" width="137.9" height="16" rx="3" fill="#3d74d9"><title>OpenRouter: ModelRun: 96.1 tok/s (normal)</title></rect>
+<text x="384.9" y="436.0" font-size="11.5" fill="#5d6474">96.1</text>
+<text x="228" y="462.0" text-anchor="end" font-size="12.5" fill="#3c4352">18. GMI normal</text>
+<rect x="240" y="450" width="88.9" height="16" rx="3" fill="#3d74d9"><title>GMI normal: 62.0 tok/s (normal)</title></rect>
+<text x="335.9" y="462.0" font-size="11.5" fill="#5d6474">62.0</text>
+</svg>
+  </div>
+  <div class="card tablecard">
+    <table>
+    <caption>End-to-end tok/s, DeepSeek V4.1 Flash, 10 Dec 2026</caption>
+    <thead><tr><th>#</th><th>Provider / route</th><th>Mode</th><th class="n">Escapement</th><th class="n">Median-gap</th><th class="n">Avg of medians</th><th class="n">Runs (e/g)</th></tr></thead>
+    <tbody>
+<tr class="top"><td>1</td><td>OpenRouter: Together (fast)</td><td><span class="badge b-fast">fast</span></td><td class="n">286.0</td><td class="n">548.2</td><td class="n">417.1</td><td class="n">5 / 5</td></tr>
+<tr><td>2</td><td>OpenRouter: Morph (fast)</td><td><span class="badge b-fast">fast</span></td><td class="n">261.5</td><td class="n">544.5</td><td class="n">403.0</td><td class="n">5 / 5</td></tr>
+<tr><td>3</td><td>OpenRouter: Modal (fast)</td><td><span class="badge b-fast">fast</span></td><td class="n">343.6</td><td class="n">453.9</td><td class="n">398.7</td><td class="n">5 / 5</td></tr>
+<tr><td>4</td><td>OpenRouter: Particle AI (fast)</td><td><span class="badge b-fast">fast</span></td><td class="n">215.8</td><td class="n">403.9</td><td class="n">309.9</td><td class="n">5 / 5</td></tr>
+<tr><td>5</td><td>GMI ultrafast</td><td><span class="badge b-ultrafast">ultrafast</span></td><td class="n">35.2</td><td class="n">540.7</td><td class="n">287.9</td><td class="n">5 / 5</td></tr>
+<tr><td>6</td><td>OpenRouter: Crusoe (fast)</td><td><span class="badge b-fast">fast</span></td><td class="n">213.3</td><td class="n">265.2</td><td class="n">239.2</td><td class="n">5 / 5</td></tr>
+<tr><td>7</td><td>OpenRouter: Mistral</td><td><span class="badge b-normal">normal</span></td><td class="n">139.5</td><td class="n">233.6</td><td class="n">186.6</td><td class="n">4 / 4</td></tr>
+<tr><td>8</td><td>Mistral (direct)</td><td><span class="badge b-normal">normal</span></td><td class="n">149.8</td><td class="n">223.1</td><td class="n">186.5</td><td class="n">5 / 5</td></tr>
+<tr><td>9</td><td>OpenRouter: Together</td><td><span class="badge b-normal">normal</span></td><td class="n">123.0</td><td class="n">204.1</td><td class="n">163.6</td><td class="n">4 / 4</td></tr>
+<tr><td>10</td><td>OpenRouter: Fireworks</td><td><span class="badge b-normal">normal</span></td><td class="n">114.1</td><td class="n">174.0</td><td class="n">144.0</td><td class="n">4 / 4</td></tr>
+<tr><td>11</td><td>OpenRouter: Relace</td><td><span class="badge b-normal">normal</span></td><td class="n">111.2</td><td class="n">172.2</td><td class="n">141.7</td><td class="n">4 / 4</td></tr>
+<tr><td>12</td><td>OpenRouter: River</td><td><span class="badge b-normal">normal</span></td><td class="n">91.9</td><td class="n">184.5</td><td class="n">138.2</td><td class="n">4 / 4</td></tr>
+<tr><td>13</td><td>OpenRouter: DeepInfra</td><td><span class="badge b-normal">normal</span></td><td class="n">83.3</td><td class="n">155.2</td><td class="n">119.3</td><td class="n">4 / 4</td></tr>
+<tr><td>14</td><td>OpenRouter: Modal</td><td><span class="badge b-normal">normal</span></td><td class="n">92.1</td><td class="n">137.5</td><td class="n">114.8</td><td class="n">2 / 4 †</td></tr>
+<tr><td>15</td><td>OpenRouter: Cohere</td><td><span class="badge b-normal">normal</span></td><td class="n">68.9</td><td class="n">141.9</td><td class="n">105.4</td><td class="n">4 / 4</td></tr>
+<tr><td>16</td><td>OpenRouter: Wafer</td><td><span class="badge b-normal">normal</span></td><td class="n">97.3</td><td class="n">111.7</td><td class="n">104.5</td><td class="n">4 / 4</td></tr>
+<tr><td>17</td><td>OpenRouter: ModelRun</td><td><span class="badge b-normal">normal</span></td><td class="n">63.1</td><td class="n">129.1</td><td class="n">96.1</td><td class="n">4 / 4</td></tr>
+<tr class="top"><td>18</td><td>GMI normal</td><td><span class="badge b-normal">normal</span></td><td class="n">49.2</td><td class="n">74.7</td><td class="n">62.0</td><td class="n">5 / 5</td></tr>
+    </tbody>
+    </table>
+  </div>
+  <p class="footnote">† Modal's standard OpenRouter endpoint returned HTTP 429 (rate-limited upstream) on 2 of 4 explanation runs; its escapement medians cover the 2 successful runs.</p>
+</section>
 
-<h2>Ranking 2 — Median tok/s after the first token</h2>
-<p>Same average (the two shared-prompt medians of completion tokens / (total − TTFT)), fastest to slowest. This is steady-state generation speed, not time-to-answer: a provider that buffers and then bursts (GMI ultrafast on the explanation prompt) looks far better here than it delivers.</p>
-<table>
-<caption>Tok/s after the first token, DeepSeek V4.1 Flash, 10 Dec 2026</caption>
-<thead><tr><th>#</th><th>Provider / route</th><th>Mode</th><th class="n">Escapement</th><th class="n">Median-gap</th><th class="n">Avg of medians</th><th class="n">Runs (e/g)</th></tr></thead>
-<tbody>
-<tr class="top"><td>1</td><td>GMI ultrafast</td><td>ultrafast</td><td class="n">725.0</td><td class="n">1447.8</td><td class="n">1086.4</td><td class="n">5 / 5</td></tr>
-<tr><td>2</td><td>OpenRouter: Modal (fast)</td><td>fast</td><td class="n">634.0</td><td class="n">1260.2</td><td class="n">947.1</td><td class="n">5 / 5</td></tr>
-<tr><td>3</td><td>OpenRouter: Morph (fast)</td><td>fast</td><td class="n">464.1</td><td class="n">1172.5</td><td class="n">818.3</td><td class="n">5 / 5</td></tr>
-<tr><td>4</td><td>OpenRouter: Together (fast)</td><td>fast</td><td class="n">406.7</td><td class="n">975.7</td><td class="n">691.2</td><td class="n">5 / 5</td></tr>
-<tr><td>5</td><td>OpenRouter: Crusoe (fast)</td><td>fast</td><td class="n">475.6</td><td class="n">870.5</td><td class="n">673.1</td><td class="n">5 / 5</td></tr>
-<tr><td>6</td><td>OpenRouter: Particle AI (fast)</td><td>fast</td><td class="n">351.8</td><td class="n">750.9</td><td class="n">551.3</td><td class="n">5 / 5</td></tr>
-<tr><td>7</td><td>OpenRouter: Mistral</td><td>normal</td><td class="n">204.9</td><td class="n">453.5</td><td class="n">329.2</td><td class="n">4 / 4</td></tr>
-<tr><td>8</td><td>Mistral (direct)</td><td>normal</td><td class="n">221.4</td><td class="n">403.3</td><td class="n">312.3</td><td class="n">5 / 5</td></tr>
-<tr><td>9</td><td>OpenRouter: Relace</td><td>normal</td><td class="n">182.4</td><td class="n">397.9</td><td class="n">290.2</td><td class="n">4 / 4</td></tr>
-<tr><td>10</td><td>OpenRouter: Together</td><td>normal</td><td class="n">173.2</td><td class="n">345.3</td><td class="n">259.3</td><td class="n">4 / 4</td></tr>
-<tr><td>11</td><td>OpenRouter: Fireworks</td><td>normal</td><td class="n">169.0</td><td class="n">265.7</td><td class="n">217.4</td><td class="n">4 / 4</td></tr>
-<tr><td>12</td><td>GMI normal</td><td>normal</td><td class="n">133.8</td><td class="n">282.5</td><td class="n">208.1</td><td class="n">5 / 5</td></tr>
-<tr><td>13</td><td>OpenRouter: River</td><td>normal</td><td class="n">130.1</td><td class="n">280.6</td><td class="n">205.3</td><td class="n">4 / 4</td></tr>
-<tr><td>14</td><td>OpenRouter: Modal</td><td>normal</td><td class="n">132.3</td><td class="n">223.6</td><td class="n">177.9</td><td class="n">2 / 4 †</td></tr>
-<tr><td>15</td><td>OpenRouter: DeepInfra</td><td>normal</td><td class="n">101.3</td><td class="n">220.8</td><td class="n">161.1</td><td class="n">4 / 4</td></tr>
-<tr><td>16</td><td>OpenRouter: ModelRun</td><td>normal</td><td class="n">97.8</td><td class="n">223.8</td><td class="n">160.8</td><td class="n">4 / 4</td></tr>
-<tr><td>17</td><td>OpenRouter: Wafer</td><td>normal</td><td class="n">129.7</td><td class="n">150.1</td><td class="n">139.9</td><td class="n">4 / 4</td></tr>
-<tr><td>18</td><td>OpenRouter: Cohere</td><td>normal</td><td class="n">76.2</td><td class="n">168.2</td><td class="n">122.2</td><td class="n">4 / 4</td></tr>
-</tbody>
-</table>
-<p class="muted">† See note on the Modal standard route under Ranking 1.</p>
+<section id="ranking-2">
+  <h2>Ranking 2: Median tok/s after the first token</h2>
+  <p class="lede">Same average (the two shared-prompt medians of completion tokens / (total&nbsp;−&nbsp;TTFT)), fastest to slowest. This is steady-state generation speed, not time-to-answer: a provider that buffers and then bursts (GMI ultrafast on the explanation prompt) looks far better here than it delivers.</p>
+  <div class="card chartcard">
+    <div class="legend">
+      <span class="item"><span class="sw" style="background:#3d74d9"></span>normal</span>
+      <span class="item"><span class="sw" style="background:#1f9d61"></span>fast</span>
+      <span class="item"><span class="sw" style="background:#e08a00"></span>ultrafast</span>
+    </div>
+    <svg class="chart" viewBox="0 0 920 506" role="img" aria-label="Median tok/s after the first token, average of the two shared-prompt medians, horizontal bars fastest to slowest, colored by mode" xmlns="http://www.w3.org/2000/svg">
+<line x1="240.0" y1="8" x2="240.0" y2="481" stroke="#e8ebf1" stroke-width="1"/>
+<text x="240.0" y="498" text-anchor="middle" font-size="11" fill="#5d6474">0</text>
+<line x1="350.0" y1="8" x2="350.0" y2="481" stroke="#e8ebf1" stroke-width="1"/>
+<text x="350.0" y="498" text-anchor="middle" font-size="11" fill="#5d6474">200</text>
+<line x1="460.0" y1="8" x2="460.0" y2="481" stroke="#e8ebf1" stroke-width="1"/>
+<text x="460.0" y="498" text-anchor="middle" font-size="11" fill="#5d6474">400</text>
+<line x1="570.0" y1="8" x2="570.0" y2="481" stroke="#e8ebf1" stroke-width="1"/>
+<text x="570.0" y="498" text-anchor="middle" font-size="11" fill="#5d6474">600</text>
+<line x1="680.0" y1="8" x2="680.0" y2="481" stroke="#e8ebf1" stroke-width="1"/>
+<text x="680.0" y="498" text-anchor="middle" font-size="11" fill="#5d6474">800</text>
+<line x1="790.0" y1="8" x2="790.0" y2="481" stroke="#e8ebf1" stroke-width="1"/>
+<text x="790.0" y="498" text-anchor="middle" font-size="11" fill="#5d6474">1000</text>
+<line x1="900.0" y1="8" x2="900.0" y2="481" stroke="#e8ebf1" stroke-width="1"/>
+<text x="900.0" y="498" text-anchor="middle" font-size="11" fill="#5d6474">1200</text>
+<line x1="240" y1="481" x2="900" y2="481" stroke="#c9ced8" stroke-width="1"/>
+<text x="900" y="498" text-anchor="end" font-size="11" fill="#5d6474">tok/s</text>
+<text x="228" y="20.0" text-anchor="end" font-size="12.5" fill="#3c4352">1. GMI ultrafast</text>
+<rect x="240" y="8" width="597.5" height="16" rx="3" fill="#e08a00"><title>GMI ultrafast: 1086.4 tok/s (ultrafast)</title></rect>
+<text x="844.5" y="20.0" font-size="11.5" fill="#5d6474">1086.4</text>
+<text x="228" y="46.0" text-anchor="end" font-size="12.5" fill="#3c4352">2. OpenRouter: Modal (fast)</text>
+<rect x="240" y="34" width="520.9" height="16" rx="3" fill="#1f9d61"><title>OpenRouter: Modal (fast): 947.1 tok/s (fast)</title></rect>
+<text x="767.9" y="46.0" font-size="11.5" fill="#5d6474">947.1</text>
+<text x="228" y="72.0" text-anchor="end" font-size="12.5" fill="#3c4352">3. OpenRouter: Morph (fast)</text>
+<rect x="240" y="60" width="450.1" height="16" rx="3" fill="#1f9d61"><title>OpenRouter: Morph (fast): 818.3 tok/s (fast)</title></rect>
+<text x="697.1" y="72.0" font-size="11.5" fill="#5d6474">818.3</text>
+<text x="228" y="98.0" text-anchor="end" font-size="12.5" fill="#3c4352">4. OpenRouter: Together (fast)</text>
+<rect x="240" y="86" width="380.2" height="16" rx="3" fill="#1f9d61"><title>OpenRouter: Together (fast): 691.2 tok/s (fast)</title></rect>
+<text x="627.2" y="98.0" font-size="11.5" fill="#5d6474">691.2</text>
+<text x="228" y="124.0" text-anchor="end" font-size="12.5" fill="#3c4352">5. OpenRouter: Crusoe (fast)</text>
+<rect x="240" y="112" width="370.2" height="16" rx="3" fill="#1f9d61"><title>OpenRouter: Crusoe (fast): 673.1 tok/s (fast)</title></rect>
+<text x="617.2" y="124.0" font-size="11.5" fill="#5d6474">673.1</text>
+<text x="228" y="150.0" text-anchor="end" font-size="12.5" fill="#3c4352">6. OpenRouter: Particle AI (fast)</text>
+<rect x="240" y="138" width="303.2" height="16" rx="3" fill="#1f9d61"><title>OpenRouter: Particle AI (fast): 551.3 tok/s (fast)</title></rect>
+<text x="550.2" y="150.0" font-size="11.5" fill="#5d6474">551.3</text>
+<text x="228" y="176.0" text-anchor="end" font-size="12.5" fill="#3c4352">7. OpenRouter: Mistral</text>
+<rect x="240" y="164" width="181.1" height="16" rx="3" fill="#3d74d9"><title>OpenRouter: Mistral: 329.2 tok/s (normal)</title></rect>
+<text x="428.1" y="176.0" font-size="11.5" fill="#5d6474">329.2</text>
+<text x="228" y="202.0" text-anchor="end" font-size="12.5" fill="#3c4352">8. Mistral (direct)</text>
+<rect x="240" y="190" width="171.8" height="16" rx="3" fill="#3d74d9"><title>Mistral (direct): 312.3 tok/s (normal)</title></rect>
+<text x="418.8" y="202.0" font-size="11.5" fill="#5d6474">312.3</text>
+<text x="228" y="228.0" text-anchor="end" font-size="12.5" fill="#3c4352">9. OpenRouter: Relace</text>
+<rect x="240" y="216" width="159.6" height="16" rx="3" fill="#3d74d9"><title>OpenRouter: Relace: 290.2 tok/s (normal)</title></rect>
+<text x="406.6" y="228.0" font-size="11.5" fill="#5d6474">290.2</text>
+<text x="228" y="254.0" text-anchor="end" font-size="12.5" fill="#3c4352">10. OpenRouter: Together</text>
+<rect x="240" y="242" width="142.6" height="16" rx="3" fill="#3d74d9"><title>OpenRouter: Together: 259.3 tok/s (normal)</title></rect>
+<text x="389.6" y="254.0" font-size="11.5" fill="#5d6474">259.3</text>
+<text x="228" y="280.0" text-anchor="end" font-size="12.5" fill="#3c4352">11. OpenRouter: Fireworks</text>
+<rect x="240" y="268" width="119.6" height="16" rx="3" fill="#3d74d9"><title>OpenRouter: Fireworks: 217.4 tok/s (normal)</title></rect>
+<text x="366.6" y="280.0" font-size="11.5" fill="#5d6474">217.4</text>
+<text x="228" y="306.0" text-anchor="end" font-size="12.5" fill="#3c4352">12. GMI normal</text>
+<rect x="240" y="294" width="114.5" height="16" rx="3" fill="#3d74d9"><title>GMI normal: 208.1 tok/s (normal)</title></rect>
+<text x="361.5" y="306.0" font-size="11.5" fill="#5d6474">208.1</text>
+<text x="228" y="332.0" text-anchor="end" font-size="12.5" fill="#3c4352">13. OpenRouter: River</text>
+<rect x="240" y="320" width="112.9" height="16" rx="3" fill="#3d74d9"><title>OpenRouter: River: 205.3 tok/s (normal)</title></rect>
+<text x="359.9" y="332.0" font-size="11.5" fill="#5d6474">205.3</text>
+<text x="228" y="358.0" text-anchor="end" font-size="12.5" fill="#3c4352">14. OpenRouter: Modal</text>
+<rect x="240" y="346" width="97.9" height="16" rx="3" fill="#3d74d9"><title>OpenRouter: Modal: 177.9 tok/s (normal)</title></rect>
+<text x="344.9" y="358.0" font-size="11.5" fill="#5d6474">177.9</text>
+<text x="228" y="384.0" text-anchor="end" font-size="12.5" fill="#3c4352">15. OpenRouter: DeepInfra</text>
+<rect x="240" y="372" width="88.6" height="16" rx="3" fill="#3d74d9"><title>OpenRouter: DeepInfra: 161.1 tok/s (normal)</title></rect>
+<text x="335.6" y="384.0" font-size="11.5" fill="#5d6474">161.1</text>
+<text x="228" y="410.0" text-anchor="end" font-size="12.5" fill="#3c4352">16. OpenRouter: ModelRun</text>
+<rect x="240" y="398" width="88.4" height="16" rx="3" fill="#3d74d9"><title>OpenRouter: ModelRun: 160.8 tok/s (normal)</title></rect>
+<text x="335.4" y="410.0" font-size="11.5" fill="#5d6474">160.8</text>
+<text x="228" y="436.0" text-anchor="end" font-size="12.5" fill="#3c4352">17. OpenRouter: Wafer</text>
+<rect x="240" y="424" width="76.9" height="16" rx="3" fill="#3d74d9"><title>OpenRouter: Wafer: 139.9 tok/s (normal)</title></rect>
+<text x="323.9" y="436.0" font-size="11.5" fill="#5d6474">139.9</text>
+<text x="228" y="462.0" text-anchor="end" font-size="12.5" fill="#3c4352">18. OpenRouter: Cohere</text>
+<rect x="240" y="450" width="67.2" height="16" rx="3" fill="#3d74d9"><title>OpenRouter: Cohere: 122.2 tok/s (normal)</title></rect>
+<text x="314.2" y="462.0" font-size="11.5" fill="#5d6474">122.2</text>
+</svg>
+  </div>
+  <div class="card tablecard">
+    <table>
+    <caption>Tok/s after the first token, DeepSeek V4.1 Flash, 10 Dec 2026</caption>
+    <thead><tr><th>#</th><th>Provider / route</th><th>Mode</th><th class="n">Escapement</th><th class="n">Median-gap</th><th class="n">Avg of medians</th><th class="n">Runs (e/g)</th></tr></thead>
+    <tbody>
+<tr class="top"><td>1</td><td>GMI ultrafast</td><td><span class="badge b-ultrafast">ultrafast</span></td><td class="n">725.0</td><td class="n">1447.8</td><td class="n">1086.4</td><td class="n">5 / 5</td></tr>
+<tr><td>2</td><td>OpenRouter: Modal (fast)</td><td><span class="badge b-fast">fast</span></td><td class="n">634.0</td><td class="n">1260.2</td><td class="n">947.1</td><td class="n">5 / 5</td></tr>
+<tr><td>3</td><td>OpenRouter: Morph (fast)</td><td><span class="badge b-fast">fast</span></td><td class="n">464.1</td><td class="n">1172.5</td><td class="n">818.3</td><td class="n">5 / 5</td></tr>
+<tr><td>4</td><td>OpenRouter: Together (fast)</td><td><span class="badge b-fast">fast</span></td><td class="n">406.7</td><td class="n">975.7</td><td class="n">691.2</td><td class="n">5 / 5</td></tr>
+<tr><td>5</td><td>OpenRouter: Crusoe (fast)</td><td><span class="badge b-fast">fast</span></td><td class="n">475.6</td><td class="n">870.5</td><td class="n">673.1</td><td class="n">5 / 5</td></tr>
+<tr><td>6</td><td>OpenRouter: Particle AI (fast)</td><td><span class="badge b-fast">fast</span></td><td class="n">351.8</td><td class="n">750.9</td><td class="n">551.3</td><td class="n">5 / 5</td></tr>
+<tr><td>7</td><td>OpenRouter: Mistral</td><td><span class="badge b-normal">normal</span></td><td class="n">204.9</td><td class="n">453.5</td><td class="n">329.2</td><td class="n">4 / 4</td></tr>
+<tr><td>8</td><td>Mistral (direct)</td><td><span class="badge b-normal">normal</span></td><td class="n">221.4</td><td class="n">403.3</td><td class="n">312.3</td><td class="n">5 / 5</td></tr>
+<tr><td>9</td><td>OpenRouter: Relace</td><td><span class="badge b-normal">normal</span></td><td class="n">182.4</td><td class="n">397.9</td><td class="n">290.2</td><td class="n">4 / 4</td></tr>
+<tr><td>10</td><td>OpenRouter: Together</td><td><span class="badge b-normal">normal</span></td><td class="n">173.2</td><td class="n">345.3</td><td class="n">259.3</td><td class="n">4 / 4</td></tr>
+<tr><td>11</td><td>OpenRouter: Fireworks</td><td><span class="badge b-normal">normal</span></td><td class="n">169.0</td><td class="n">265.7</td><td class="n">217.4</td><td class="n">4 / 4</td></tr>
+<tr><td>12</td><td>GMI normal</td><td><span class="badge b-normal">normal</span></td><td class="n">133.8</td><td class="n">282.5</td><td class="n">208.1</td><td class="n">5 / 5</td></tr>
+<tr><td>13</td><td>OpenRouter: River</td><td><span class="badge b-normal">normal</span></td><td class="n">130.1</td><td class="n">280.6</td><td class="n">205.3</td><td class="n">4 / 4</td></tr>
+<tr><td>14</td><td>OpenRouter: Modal</td><td><span class="badge b-normal">normal</span></td><td class="n">132.3</td><td class="n">223.6</td><td class="n">177.9</td><td class="n">2 / 4 †</td></tr>
+<tr><td>15</td><td>OpenRouter: DeepInfra</td><td><span class="badge b-normal">normal</span></td><td class="n">101.3</td><td class="n">220.8</td><td class="n">161.1</td><td class="n">4 / 4</td></tr>
+<tr><td>16</td><td>OpenRouter: ModelRun</td><td><span class="badge b-normal">normal</span></td><td class="n">97.8</td><td class="n">223.8</td><td class="n">160.8</td><td class="n">4 / 4</td></tr>
+<tr><td>17</td><td>OpenRouter: Wafer</td><td><span class="badge b-normal">normal</span></td><td class="n">129.7</td><td class="n">150.1</td><td class="n">139.9</td><td class="n">4 / 4</td></tr>
+<tr><td>18</td><td>OpenRouter: Cohere</td><td><span class="badge b-normal">normal</span></td><td class="n">76.2</td><td class="n">168.2</td><td class="n">122.2</td><td class="n">4 / 4</td></tr>
+    </tbody>
+    </table>
+  </div>
+  <p class="footnote">† See note on the Modal standard route under Ranking 1.</p>
+</section>
 
-<h2>Detailed results — both shared prompts</h2>
-<p>Medians over successful runs. TTFT in seconds; rates in tok/s. “after 1st” = after the first token; “e2e” = end-to-end.</p>
-<table>
-<thead>
-<tr><th rowspan="2">Provider / route</th><th rowspan="2">Mode</th><th rowspan="2" class="n">Runs (e/g)</th><th colspan="3">Escapement</th><th colspan="3">Median-gap</th></tr>
-<tr><th class="n">TTFT</th><th class="n">after 1st</th><th class="n">e2e</th><th class="n">TTFT</th><th class="n">after 1st</th><th class="n">e2e</th></tr>
-</thead>
-<tbody>
-<tr><td>GMI ultrafast</td><td>ultrafast</td><td class="n">5 / 5</td><td class="n">5.350</td><td class="n">725.0</td><td class="n">35.2</td><td class="n">0.275</td><td class="n">1447.8</td><td class="n">540.7</td></tr>
-<tr><td>GMI normal</td><td>normal</td><td class="n">5 / 5</td><td class="n">2.438</td><td class="n">133.8</td><td class="n">49.2</td><td class="n">2.554</td><td class="n">282.5</td><td class="n">74.7</td></tr>
-<tr><td>GMI (fast tier requested)*</td><td>normal</td><td class="n">5 / 5</td><td class="n">2.458</td><td class="n">118.9</td><td class="n">49.8</td><td class="n">2.578</td><td class="n">286.5</td><td class="n">75.4</td></tr>
-<tr><td>OpenRouter: Together (fast)</td><td>fast</td><td class="n">5 / 5</td><td class="n">0.233</td><td class="n">406.7</td><td class="n">286.0</td><td class="n">0.212</td><td class="n">975.7</td><td class="n">548.2</td></tr>
-<tr><td>OpenRouter: Morph (fast)</td><td>fast</td><td class="n">5 / 5</td><td class="n">0.314</td><td class="n">464.1</td><td class="n">261.5</td><td class="n">0.235</td><td class="n">1172.5</td><td class="n">544.5</td></tr>
-<tr><td>OpenRouter: Modal (fast)</td><td>fast</td><td class="n">5 / 5</td><td class="n">0.271</td><td class="n">634.0</td><td class="n">343.6</td><td class="n">0.271</td><td class="n">1260.2</td><td class="n">453.9</td></tr>
-<tr><td>OpenRouter: Particle AI (fast)</td><td>fast</td><td class="n">5 / 5</td><td class="n">0.319</td><td class="n">351.8</td><td class="n">215.8</td><td class="n">0.252</td><td class="n">750.9</td><td class="n">403.9</td></tr>
-<tr><td>OpenRouter: Crusoe (fast)</td><td>fast</td><td class="n">5 / 5</td><td class="n">0.525</td><td class="n">475.6</td><td class="n">213.3</td><td class="n">0.661</td><td class="n">870.5</td><td class="n">265.2</td></tr>
-<tr><td>Mistral (direct)</td><td>normal</td><td class="n">5 / 5</td><td class="n">0.328</td><td class="n">221.4</td><td class="n">149.8</td><td class="n">0.491</td><td class="n">403.3</td><td class="n">223.1</td></tr>
-<tr><td>OpenRouter: Wafer</td><td>normal</td><td class="n">4 / 4</td><td class="n">0.526</td><td class="n">129.7</td><td class="n">97.3</td><td class="n">0.544</td><td class="n">150.1</td><td class="n">111.7</td></tr>
-<tr><td>OpenRouter: Relace</td><td>normal</td><td class="n">4 / 4</td><td class="n">0.664</td><td class="n">182.4</td><td class="n">111.2</td><td class="n">0.966</td><td class="n">397.9</td><td class="n">172.2</td></tr>
-<tr><td>OpenRouter: ModelRun</td><td>normal</td><td class="n">4 / 4</td><td class="n">0.856</td><td class="n">97.8</td><td class="n">63.1</td><td class="n">0.900</td><td class="n">223.8</td><td class="n">129.1</td></tr>
-<tr><td>OpenRouter: River</td><td>normal</td><td class="n">4 / 4</td><td class="n">0.602</td><td class="n">130.1</td><td class="n">91.9</td><td class="n">0.491</td><td class="n">280.6</td><td class="n">184.5</td></tr>
-<tr><td>OpenRouter: Cohere</td><td>normal</td><td class="n">4 / 4</td><td class="n">0.296</td><td class="n">76.2</td><td class="n">68.9</td><td class="n">0.291</td><td class="n">168.2</td><td class="n">141.9</td></tr>
-<tr><td>OpenRouter: Fireworks</td><td>normal</td><td class="n">4 / 4</td><td class="n">0.577</td><td class="n">169.0</td><td class="n">114.1</td><td class="n">0.510</td><td class="n">265.7</td><td class="n">174.0</td></tr>
-<tr><td>OpenRouter: DeepInfra</td><td>normal</td><td class="n">4 / 4</td><td class="n">0.379</td><td class="n">101.3</td><td class="n">83.3</td><td class="n">0.492</td><td class="n">220.8</td><td class="n">155.2</td></tr>
-<tr><td>OpenRouter: Mistral</td><td>normal</td><td class="n">4 / 4</td><td class="n">0.445</td><td class="n">204.9</td><td class="n">139.5</td><td class="n">0.483</td><td class="n">453.5</td><td class="n">233.6</td></tr>
-<tr><td>OpenRouter: Together</td><td>normal</td><td class="n">4 / 4</td><td class="n">0.502</td><td class="n">173.2</td><td class="n">123.0</td><td class="n">0.454</td><td class="n">345.3</td><td class="n">204.1</td></tr>
-<tr><td>OpenRouter: Modal</td><td>normal</td><td class="n">2 / 4 †</td><td class="n">0.654</td><td class="n">132.3</td><td class="n">92.1</td><td class="n">0.622</td><td class="n">223.6</td><td class="n">137.5</td></tr>
-</tbody>
-</table>
-<p class="muted">
-* A <code>fast</code> GMI service tier was requested for these runs; the responses never echoed a service tier and latencies were indistinguishable from GMI normal (TTFT within ~0.02–0.06&nbsp;s), so it is reported under mode <code>normal</code> and excluded from the rankings as a duplicate.
-&nbsp;† HTTP 429 on 2 of 4 explanation runs (see Ranking 1).
-GMI ultrafast's TTFT was strongly prompt-dependent: ~0.24–0.28&nbsp;s on the code prompt but ~5.3–5.5&nbsp;s on four of five explanation runs.
-</p>
+<section id="head-to-head">
+  <h2>Head to head: the two measures on the leading routes</h2>
+  <p class="lede">The six fastest routes end-to-end are also the six fastest after the first token, in Ranking 1 order. Solid bar: end-to-end tok/s, what you actually wait. Faded bar: tok/s after the first token, steady-state generation once tokens flow. Both use the same 0 to 1,200 tok/s scale as the Ranking 2 chart, which makes GMI ultrafast's burst caveat visible: a short solid bar under a long faded one.</p>
+  <div class="card chartcard">
+    <div class="legend">
+      <span class="item"><span class="sw" style="background:#4a5364"></span>end-to-end</span>
+      <span class="item"><span class="sw fade" style="background:#4a5364"></span>after the first token</span>
+      <span class="item"><span class="sw" style="background:#3d74d9"></span>normal</span>
+      <span class="item"><span class="sw" style="background:#1f9d61"></span>fast</span>
+      <span class="item"><span class="sw" style="background:#e08a00"></span>ultrafast</span>
+    </div>
+    <svg class="chart" viewBox="0 0 920 322" role="img" aria-label="Leading routes: end-to-end versus after-first median tok/s, solid bars end-to-end, faded bars after the first token, colored by mode" xmlns="http://www.w3.org/2000/svg">
+<line x1="240.0" y1="8" x2="240.0" y2="297" stroke="#e8ebf1" stroke-width="1"/>
+<text x="240.0" y="314" text-anchor="middle" font-size="11" fill="#5d6474">0</text>
+<line x1="350.0" y1="8" x2="350.0" y2="297" stroke="#e8ebf1" stroke-width="1"/>
+<text x="350.0" y="314" text-anchor="middle" font-size="11" fill="#5d6474">200</text>
+<line x1="460.0" y1="8" x2="460.0" y2="297" stroke="#e8ebf1" stroke-width="1"/>
+<text x="460.0" y="314" text-anchor="middle" font-size="11" fill="#5d6474">400</text>
+<line x1="570.0" y1="8" x2="570.0" y2="297" stroke="#e8ebf1" stroke-width="1"/>
+<text x="570.0" y="314" text-anchor="middle" font-size="11" fill="#5d6474">600</text>
+<line x1="680.0" y1="8" x2="680.0" y2="297" stroke="#e8ebf1" stroke-width="1"/>
+<text x="680.0" y="314" text-anchor="middle" font-size="11" fill="#5d6474">800</text>
+<line x1="790.0" y1="8" x2="790.0" y2="297" stroke="#e8ebf1" stroke-width="1"/>
+<text x="790.0" y="314" text-anchor="middle" font-size="11" fill="#5d6474">1000</text>
+<line x1="900.0" y1="8" x2="900.0" y2="297" stroke="#e8ebf1" stroke-width="1"/>
+<text x="900.0" y="314" text-anchor="middle" font-size="11" fill="#5d6474">1200</text>
+<line x1="240" y1="297" x2="900" y2="297" stroke="#c9ced8" stroke-width="1"/>
+<text x="900" y="314" text-anchor="end" font-size="11" fill="#5d6474">tok/s</text>
+<text x="228" y="28.5" text-anchor="end" font-size="12.5" fill="#3c4352">1. OpenRouter: Together (fast)</text>
+<rect x="240" y="8" width="229.4" height="15" rx="3" fill="#1f9d61"><title>OpenRouter: Together (fast): end-to-end 417.1 tok/s (fast)</title></rect>
+<text x="476.4" y="19.0" font-size="11.5" fill="#5d6474">417.1</text>
+<rect x="240" y="27" width="380.2" height="15" rx="3" fill="#1f9d61" fill-opacity="0.38"><title>OpenRouter: Together (fast): after the first token 691.2 tok/s (fast)</title></rect>
+<text x="627.2" y="38.0" font-size="11.5" fill="#5d6474">691.2</text>
+<text x="228" y="78.5" text-anchor="end" font-size="12.5" fill="#3c4352">2. OpenRouter: Morph (fast)</text>
+<rect x="240" y="58" width="221.6" height="15" rx="3" fill="#1f9d61"><title>OpenRouter: Morph (fast): end-to-end 403.0 tok/s (fast)</title></rect>
+<text x="468.6" y="69.0" font-size="11.5" fill="#5d6474">403.0</text>
+<rect x="240" y="77" width="450.1" height="15" rx="3" fill="#1f9d61" fill-opacity="0.38"><title>OpenRouter: Morph (fast): after the first token 818.3 tok/s (fast)</title></rect>
+<text x="697.1" y="88.0" font-size="11.5" fill="#5d6474">818.3</text>
+<text x="228" y="128.5" text-anchor="end" font-size="12.5" fill="#3c4352">3. OpenRouter: Modal (fast)</text>
+<rect x="240" y="108" width="219.3" height="15" rx="3" fill="#1f9d61"><title>OpenRouter: Modal (fast): end-to-end 398.7 tok/s (fast)</title></rect>
+<text x="466.3" y="119.0" font-size="11.5" fill="#5d6474">398.7</text>
+<rect x="240" y="127" width="520.9" height="15" rx="3" fill="#1f9d61" fill-opacity="0.38"><title>OpenRouter: Modal (fast): after the first token 947.1 tok/s (fast)</title></rect>
+<text x="767.9" y="138.0" font-size="11.5" fill="#5d6474">947.1</text>
+<text x="228" y="178.5" text-anchor="end" font-size="12.5" fill="#3c4352">4. OpenRouter: Particle AI (fast)</text>
+<rect x="240" y="158" width="170.4" height="15" rx="3" fill="#1f9d61"><title>OpenRouter: Particle AI (fast): end-to-end 309.9 tok/s (fast)</title></rect>
+<text x="417.4" y="169.0" font-size="11.5" fill="#5d6474">309.9</text>
+<rect x="240" y="177" width="303.2" height="15" rx="3" fill="#1f9d61" fill-opacity="0.38"><title>OpenRouter: Particle AI (fast): after the first token 551.3 tok/s (fast)</title></rect>
+<text x="550.2" y="188.0" font-size="11.5" fill="#5d6474">551.3</text>
+<text x="228" y="228.5" text-anchor="end" font-size="12.5" fill="#3c4352">5. GMI ultrafast</text>
+<rect x="240" y="208" width="158.4" height="15" rx="3" fill="#e08a00"><title>GMI ultrafast: end-to-end 287.9 tok/s (ultrafast)</title></rect>
+<text x="405.4" y="219.0" font-size="11.5" fill="#5d6474">287.9</text>
+<rect x="240" y="227" width="597.5" height="15" rx="3" fill="#e08a00" fill-opacity="0.38"><title>GMI ultrafast: after the first token 1086.4 tok/s (ultrafast)</title></rect>
+<text x="844.5" y="238.0" font-size="11.5" fill="#5d6474">1086.4</text>
+<text x="228" y="278.5" text-anchor="end" font-size="12.5" fill="#3c4352">6. OpenRouter: Crusoe (fast)</text>
+<rect x="240" y="258" width="131.6" height="15" rx="3" fill="#1f9d61"><title>OpenRouter: Crusoe (fast): end-to-end 239.2 tok/s (fast)</title></rect>
+<text x="378.6" y="269.0" font-size="11.5" fill="#5d6474">239.2</text>
+<rect x="240" y="277" width="370.2" height="15" rx="3" fill="#1f9d61" fill-opacity="0.38"><title>OpenRouter: Crusoe (fast): after the first token 673.1 tok/s (fast)</title></rect>
+<text x="617.2" y="288.0" font-size="11.5" fill="#5d6474">673.1</text>
+</svg>
+  </div>
+  <div class="callout">
+    <strong>Important caveat:</strong> <strong>tok/s after the first token overstates delivery when a provider buffers and then sends the answer in a burst.</strong>
+    GMI ultrafast did that on the explanation prompt: four of five runs waited ~5.3–5.5&nbsp;s for the first token, then delivered nearly the whole ~200-token answer within ~0.3&nbsp;s.
+    Read both rankings.
+  </div>
+</section>
 
-<h2>Extra test — “Write a novel of 1000 words” (GMI only)</h2>
-<p>
-A third, much longer prompt was run on GMI only (normal vs ultrafast), 4 runs each, <code>max_tokens: 1800</code>, streamed, with reasoning left at the provider default (<strong>on</strong> — the shared prompts had it off). GMI normal spent 260–343 reasoning tokens per run; ultrafast spent 260 on every run. One normal run hit the 1800-token cap. Because settings differ, this test is not ranked against the tables above.
-</p>
-<table>
-<thead><tr><th>Target</th><th class="n">n ok</th><th class="n">TTFT med (s)</th><th class="n">TTFT best (s)</th><th class="n">after-1st med</th><th class="n">after-1st best</th><th class="n">e2e med</th><th class="n">e2e best</th><th class="n">Content chunks med (range)</th></tr></thead>
-<tbody>
+<section id="details">
+  <h2>Detailed results (both shared prompts)</h2>
+  <p class="lede">Medians over successful runs. TTFT in seconds; rates in tok/s. “after 1st” = after the first token; “e2e” = end-to-end.</p>
+  <div class="card tablecard">
+    <table>
+    <thead>
+    <tr><th rowspan="2">Provider / route</th><th rowspan="2">Mode</th><th rowspan="2" class="n">Runs (e/g)</th><th colspan="3">Escapement</th><th colspan="3">Median-gap</th></tr>
+    <tr><th class="n">TTFT</th><th class="n">after 1st</th><th class="n">e2e</th><th class="n">TTFT</th><th class="n">after 1st</th><th class="n">e2e</th></tr>
+    </thead>
+    <tbody>
+<tr><td>GMI ultrafast</td><td><span class="badge b-ultrafast">ultrafast</span></td><td class="n">5 / 5</td><td class="n">5.350</td><td class="n">725.0</td><td class="n">35.2</td><td class="n">0.275</td><td class="n">1447.8</td><td class="n">540.7</td></tr>
+<tr><td>GMI normal</td><td><span class="badge b-normal">normal</span></td><td class="n">5 / 5</td><td class="n">2.438</td><td class="n">133.8</td><td class="n">49.2</td><td class="n">2.554</td><td class="n">282.5</td><td class="n">74.7</td></tr>
+<tr><td>GMI (fast tier requested)*</td><td><span class="badge b-normal">normal</span></td><td class="n">5 / 5</td><td class="n">2.458</td><td class="n">118.9</td><td class="n">49.8</td><td class="n">2.578</td><td class="n">286.5</td><td class="n">75.4</td></tr>
+<tr><td>OpenRouter: Together (fast)</td><td><span class="badge b-fast">fast</span></td><td class="n">5 / 5</td><td class="n">0.233</td><td class="n">406.7</td><td class="n">286.0</td><td class="n">0.212</td><td class="n">975.7</td><td class="n">548.2</td></tr>
+<tr><td>OpenRouter: Morph (fast)</td><td><span class="badge b-fast">fast</span></td><td class="n">5 / 5</td><td class="n">0.314</td><td class="n">464.1</td><td class="n">261.5</td><td class="n">0.235</td><td class="n">1172.5</td><td class="n">544.5</td></tr>
+<tr><td>OpenRouter: Modal (fast)</td><td><span class="badge b-fast">fast</span></td><td class="n">5 / 5</td><td class="n">0.271</td><td class="n">634.0</td><td class="n">343.6</td><td class="n">0.271</td><td class="n">1260.2</td><td class="n">453.9</td></tr>
+<tr><td>OpenRouter: Particle AI (fast)</td><td><span class="badge b-fast">fast</span></td><td class="n">5 / 5</td><td class="n">0.319</td><td class="n">351.8</td><td class="n">215.8</td><td class="n">0.252</td><td class="n">750.9</td><td class="n">403.9</td></tr>
+<tr><td>OpenRouter: Crusoe (fast)</td><td><span class="badge b-fast">fast</span></td><td class="n">5 / 5</td><td class="n">0.525</td><td class="n">475.6</td><td class="n">213.3</td><td class="n">0.661</td><td class="n">870.5</td><td class="n">265.2</td></tr>
+<tr><td>Mistral (direct)</td><td><span class="badge b-normal">normal</span></td><td class="n">5 / 5</td><td class="n">0.328</td><td class="n">221.4</td><td class="n">149.8</td><td class="n">0.491</td><td class="n">403.3</td><td class="n">223.1</td></tr>
+<tr><td>OpenRouter: Wafer</td><td><span class="badge b-normal">normal</span></td><td class="n">4 / 4</td><td class="n">0.526</td><td class="n">129.7</td><td class="n">97.3</td><td class="n">0.544</td><td class="n">150.1</td><td class="n">111.7</td></tr>
+<tr><td>OpenRouter: Relace</td><td><span class="badge b-normal">normal</span></td><td class="n">4 / 4</td><td class="n">0.664</td><td class="n">182.4</td><td class="n">111.2</td><td class="n">0.966</td><td class="n">397.9</td><td class="n">172.2</td></tr>
+<tr><td>OpenRouter: ModelRun</td><td><span class="badge b-normal">normal</span></td><td class="n">4 / 4</td><td class="n">0.856</td><td class="n">97.8</td><td class="n">63.1</td><td class="n">0.900</td><td class="n">223.8</td><td class="n">129.1</td></tr>
+<tr><td>OpenRouter: River</td><td><span class="badge b-normal">normal</span></td><td class="n">4 / 4</td><td class="n">0.602</td><td class="n">130.1</td><td class="n">91.9</td><td class="n">0.491</td><td class="n">280.6</td><td class="n">184.5</td></tr>
+<tr><td>OpenRouter: Cohere</td><td><span class="badge b-normal">normal</span></td><td class="n">4 / 4</td><td class="n">0.296</td><td class="n">76.2</td><td class="n">68.9</td><td class="n">0.291</td><td class="n">168.2</td><td class="n">141.9</td></tr>
+<tr><td>OpenRouter: Fireworks</td><td><span class="badge b-normal">normal</span></td><td class="n">4 / 4</td><td class="n">0.577</td><td class="n">169.0</td><td class="n">114.1</td><td class="n">0.510</td><td class="n">265.7</td><td class="n">174.0</td></tr>
+<tr><td>OpenRouter: DeepInfra</td><td><span class="badge b-normal">normal</span></td><td class="n">4 / 4</td><td class="n">0.379</td><td class="n">101.3</td><td class="n">83.3</td><td class="n">0.492</td><td class="n">220.8</td><td class="n">155.2</td></tr>
+<tr><td>OpenRouter: Mistral</td><td><span class="badge b-normal">normal</span></td><td class="n">4 / 4</td><td class="n">0.445</td><td class="n">204.9</td><td class="n">139.5</td><td class="n">0.483</td><td class="n">453.5</td><td class="n">233.6</td></tr>
+<tr><td>OpenRouter: Together</td><td><span class="badge b-normal">normal</span></td><td class="n">4 / 4</td><td class="n">0.502</td><td class="n">173.2</td><td class="n">123.0</td><td class="n">0.454</td><td class="n">345.3</td><td class="n">204.1</td></tr>
+<tr><td>OpenRouter: Modal</td><td><span class="badge b-normal">normal</span></td><td class="n">2 / 4 †</td><td class="n">0.654</td><td class="n">132.3</td><td class="n">92.1</td><td class="n">0.622</td><td class="n">223.6</td><td class="n">137.5</td></tr>
+    </tbody>
+    </table>
+  </div>
+  <p class="footnote">
+  * A <code>fast</code> GMI service tier was requested for these runs; the responses never echoed a service tier and latencies were indistinguishable from GMI normal (TTFT within ~0.02–0.06&nbsp;s), so it is reported under mode <code>normal</code> and excluded from the rankings as a duplicate.
+  &nbsp;† HTTP 429 on 2 of 4 explanation runs (see Ranking 1).
+  GMI ultrafast's TTFT was strongly prompt-dependent: ~0.24–0.28&nbsp;s on the code prompt but ~5.3–5.5&nbsp;s on four of five explanation runs.
+  </p>
+</section>
+
+<section id="novel">
+  <h2>Extra test: “Write a novel of 1000 words” (GMI only)</h2>
+  <p class="lede">
+  A third, much longer prompt was run on GMI only (normal vs ultrafast), 4 runs each, <code>max_tokens: 1800</code>, streamed, with reasoning left at the provider default (<strong>on</strong>, the shared prompts had it off). GMI normal spent 260–343 reasoning tokens per run; ultrafast spent 260 on every run. One normal run hit the 1800-token cap. Because settings differ, this test is not ranked against the tables above.
+  </p>
+  <div class="card tablecard">
+    <table>
+    <thead><tr><th>Target</th><th class="n">n ok</th><th class="n">TTFT med (s)</th><th class="n">TTFT best (s)</th><th class="n">after-1st med</th><th class="n">after-1st best</th><th class="n">e2e med</th><th class="n">e2e best</th><th class="n">Content chunks med (range)</th></tr></thead>
+    <tbody>
 <tr><td>GMI normal</td><td class="n">4/4</td><td class="n">1.364</td><td class="n">1.265</td><td class="n">462.9</td><td class="n">527.1</td><td class="n">329.1</td><td class="n">378.5</td><td class="n">752 (677–821)</td></tr>
 <tr><td>GMI ultrafast</td><td class="n">4/4</td><td class="n">2.838</td><td class="n">0.245</td><td class="n">710.5</td><td class="n">714.6</td><td class="n">403.4</td><td class="n">633.5</td><td class="n">48 (45–52)</td></tr>
-</tbody>
-</table>
-<p class="muted">
-The ultrafast row is the clearest demonstration of the buffering caveat: only ~45–52 content chunks carried ~1.3–1.5k tokens, so its after-first rate (~710) far overstates real delivery; its end-to-end median is 403.4, with one run as low as 194. Its TTFT was also bimodal (one run at 0.245&nbsp;s, the rest ~2.4–5.4&nbsp;s).
-</p>
+    </tbody>
+    </table>
+  </div>
+  <p class="footnote">
+  The ultrafast row is the clearest demonstration of the buffering caveat: only ~45–52 content chunks carried ~1.3–1.5k tokens, so its after-first rate (~710) far overstates real delivery; its end-to-end median is 403.4, with one run as low as 194. Its TTFT was also bimodal (one run at 0.245&nbsp;s, the rest ~2.4–5.4&nbsp;s).
+  </p>
+</section>
 
-<h2>Notes and limitations</h2>
-<ul>
-  <li><strong>Baseten was not tested</strong> and appears nowhere in the data.</li>
-  <li><strong>Mode definitions:</strong> <em>normal</em> = provider's standard endpoint; <em>fast</em> = OpenRouter fast-tagged endpoint (OpenRouter has fast tags, not ultrafast); <em>ultrafast</em> = GMI's ultrafast model, the only ultrafast offering tested. The requested GMI <code>fast</code> service tier behaved like normal and is shown, but not ranked separately.</li>
-  <li><strong>Partial data:</strong> Modal's standard OpenRouter endpoint returned HTTP 429 on 2 of 4 explanation runs (rate-limited upstream); no retries were made and its medians there cover 2 runs. Everything else completed all runs (GMI 30/30, OpenRouter fast 50/50, follow-up 86/88).</li>
-  <li><strong>Burst delivery:</strong> as above, tok/s after the first token overstates delivery for buffered-then-burst providers; GMI ultrafast behaved that way on the explanation prompt (and on the novel prompt, where only ~45–52 chunks carried the whole answer).</li>
-  <li><strong>Not ranked:</strong> an exploratory OpenRouter default-routing run (<code>openrouter-providers.jsonl</code>) in which the serving provider changed from run to run; it is included in the repository as raw data only.</li>
-  <li><strong>Scope:</strong> one day (10 Dec 2026), one client and network, 4–5 runs per prompt, no confidence intervals, fixed <code>max_tokens: 256</code> and temperature 0. Provider performance changes over time; treat this as a snapshot.</li>
-  <li><strong>Privacy:</strong> the GMI endpoint URL is kept private at GMI's request. It appears nowhere in this repository; the scripts read it from a <code>GMI_BASE_URL</code> environment variable at run time. No API keys are stored in the repository.</li>
-</ul>
+<section id="notes">
+  <h2>Notes and limitations</h2>
+  <ul class="plain">
+    <li><strong>Baseten was not tested</strong> and appears nowhere in the data.</li>
+    <li><strong>Mode definitions:</strong> <em>normal</em> = provider's standard endpoint; <em>fast</em> = OpenRouter fast-tagged endpoint (OpenRouter has fast tags, not ultrafast); <em>ultrafast</em> = GMI's ultrafast model, the only ultrafast offering tested. The requested GMI <code>fast</code> service tier behaved like normal and is shown, but not ranked separately.</li>
+    <li><strong>Partial data:</strong> Modal's standard OpenRouter endpoint returned HTTP 429 on 2 of 4 explanation runs (rate-limited upstream); no retries were made and its medians there cover 2 runs. Everything else completed all runs (GMI 30/30, OpenRouter fast 50/50, follow-up 86/88).</li>
+    <li><strong>Burst delivery:</strong> as above, tok/s after the first token overstates delivery for buffered-then-burst providers; GMI ultrafast behaved that way on the explanation prompt (and on the novel prompt, where only ~45–52 chunks carried the whole answer).</li>
+    <li><strong>Not ranked:</strong> an exploratory OpenRouter default-routing run (<code>openrouter-providers.jsonl</code>) in which the serving provider changed from run to run; it is included in the repository as raw data only.</li>
+    <li><strong>Scope:</strong> one day (10 Dec 2026), one client and network, 4–5 runs per prompt, no confidence intervals, fixed <code>max_tokens: 256</code> and temperature 0. Provider performance changes over time; treat this as a snapshot.</li>
+    <li><strong>Privacy:</strong> the GMI endpoint URL is kept private at GMI's request. It appears nowhere in this repository; the scripts read it from a <code>GMI_BASE_URL</code> environment variable at run time. No API keys are stored in the repository.</li>
+  </ul>
+</section>
 
-<h2>Data and scripts</h2>
-<p>
-Raw results (one JSON object per line, one line per run) and the scripts that produced them are in the repository:
-</p>
-<ul>
-  <li>Raw data: <a href="https://github.com/puri-adityakumar/dsv4-speed-benchmark/blob/main/gmi.jsonl">gmi.jsonl</a>, <a href="https://github.com/puri-adityakumar/dsv4-speed-benchmark/blob/main/openrouter-fast.jsonl">openrouter-fast.jsonl</a>, <a href="https://github.com/puri-adityakumar/dsv4-speed-benchmark/blob/main/followup.jsonl">followup.jsonl</a>, <a href="https://github.com/puri-adityakumar/dsv4-speed-benchmark/blob/main/results.jsonl">results.jsonl</a>, <a href="https://github.com/puri-adityakumar/dsv4-speed-benchmark/blob/main/openrouter-providers.jsonl">openrouter-providers.jsonl</a></li>
-  <li>Scripts: <a href="https://github.com/puri-adityakumar/dsv4-speed-benchmark/blob/main/bench.py">bench.py</a>, <a href="https://github.com/puri-adityakumar/dsv4-speed-benchmark/blob/main/gmi_bench.py">gmi_bench.py</a>, <a href="https://github.com/puri-adityakumar/dsv4-speed-benchmark/blob/main/or_fast_finish.py">or_fast_finish.py</a>, <a href="https://github.com/puri-adityakumar/dsv4-speed-benchmark/blob/main/followup_bench.py">followup_bench.py</a></li>
-  <li>Verification: <a href="https://github.com/puri-adityakumar/dsv4-speed-benchmark/blob/main/analyze.py">analyze.py</a> recomputes every table on this page from the raw files (<code>python3 analyze.py</code>).</li>
-  <li>Working notes: <a href="https://github.com/puri-adityakumar/dsv4-speed-benchmark/blob/main/SUMMARY.md">SUMMARY.md</a> &middot; Method details: <a href="https://github.com/puri-adityakumar/dsv4-speed-benchmark/blob/main/METHODS.md">METHODS.md</a> &middot; Repository: <a href="https://github.com/puri-adityakumar/dsv4-speed-benchmark">github.com/puri-adityakumar/dsv4-speed-benchmark</a></li>
-</ul>
+<section id="data">
+  <h2>Data and scripts</h2>
+  <p class="lede">Raw results (one JSON object per line, one line per run) and the scripts that produced them are in the repository:</p>
+  <ul class="plain">
+    <li>Raw data: <a href="https://github.com/puri-adityakumar/dsv4-speed-benchmark/blob/main/gmi.jsonl">gmi.jsonl</a>, <a href="https://github.com/puri-adityakumar/dsv4-speed-benchmark/blob/main/openrouter-fast.jsonl">openrouter-fast.jsonl</a>, <a href="https://github.com/puri-adityakumar/dsv4-speed-benchmark/blob/main/followup.jsonl">followup.jsonl</a>, <a href="https://github.com/puri-adityakumar/dsv4-speed-benchmark/blob/main/results.jsonl">results.jsonl</a>, <a href="https://github.com/puri-adityakumar/dsv4-speed-benchmark/blob/main/openrouter-providers.jsonl">openrouter-providers.jsonl</a></li>
+    <li>Scripts: <a href="https://github.com/puri-adityakumar/dsv4-speed-benchmark/blob/main/bench.py">bench.py</a>, <a href="https://github.com/puri-adityakumar/dsv4-speed-benchmark/blob/main/gmi_bench.py">gmi_bench.py</a>, <a href="https://github.com/puri-adityakumar/dsv4-speed-benchmark/blob/main/or_fast_finish.py">or_fast_finish.py</a>, <a href="https://github.com/puri-adityakumar/dsv4-speed-benchmark/blob/main/followup_bench.py">followup_bench.py</a></li>
+    <li>Verification: <a href="https://github.com/puri-adityakumar/dsv4-speed-benchmark/blob/main/analyze.py">analyze.py</a> recomputes every table on this page from the raw files (<code>python3 analyze.py</code>).</li>
+    <li>Working notes: <a href="https://github.com/puri-adityakumar/dsv4-speed-benchmark/blob/main/SUMMARY.md">SUMMARY.md</a> &middot; Method details: <a href="https://github.com/puri-adityakumar/dsv4-speed-benchmark/blob/main/METHODS.md">METHODS.md</a> &middot; Repository: <a href="https://github.com/puri-adityakumar/dsv4-speed-benchmark">github.com/puri-adityakumar/dsv4-speed-benchmark</a></li>
+  </ul>
+</section>
 
+<footer>
+  Charts are inline SVG drawn from the raw JSONL data and match the tables above; <code>analyze.py</code> recomputes every published value (<code>python3 analyze.py</code>).
+  This page is a single static file with no JavaScript and no external assets, so it works offline.
+</footer>
+
+</div>
 </body>
 </html>

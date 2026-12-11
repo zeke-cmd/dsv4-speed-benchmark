@@ -1,13 +1,13 @@
 # Method
 
-Run date: **10 December 2026**. Model: **DeepSeek V4.1 Flash** — requested as `deepseek/deepseek-v4.1-flash-1017` on OpenRouter, `deepseek-v4-1-flash-1017` on Mistral (direct), and `deepseek-ai/deepseek-v4.1-flash-1017` (normal) / `deepseek-ai/deepseek-v4.1-flash-1017-ultrafast` (ultrafast) on GMI.
+Run date: **10 December 2026**. Model: **DeepSeek V4.1 Flash**, requested as `deepseek/deepseek-v4.1-flash-1017` on OpenRouter, `deepseek-v4-1-flash-1017` on Mistral (direct), and `deepseek-ai/deepseek-v4.1-flash-1017` (normal) / `deepseek-ai/deepseek-v4.1-flash-1017-ultrafast` (ultrafast) on GMI.
 
 ## Prompts
 
 Two shared prompts, `max_tokens: 256`, `temperature: 0`, streamed, reasoning disabled (`reasoning_effort: "none"`, or `reasoning: {effort: "none"}` on OpenRouter):
 
-1. **escapement** — "Write a 180-word explanation of how a mechanical watch escapement works. No lists." (ends naturally, `finish: "stop"`)
-2. **median-gap** — "Write a Python function that parses a CSV of timestamps and returns the median gap in seconds. Include a short docstring." (hit the 256-token cap on every run, `finish: "length"`)
+1. **escapement**: "Write a 180-word explanation of how a mechanical watch escapement works. No lists." (ends naturally, `finish: "stop"`)
+2. **median-gap**: "Write a Python function that parses a CSV of timestamps and returns the median gap in seconds. Include a short docstring." (hit the 256-token cap on every run, `finish: "length"`)
 
 One additional novel prompt, run on GMI only (normal and ultrafast, 4 runs each): "Write a novel of 1000 words", `max_tokens: 1800`, streamed, reasoning left at provider default (on).
 
@@ -35,13 +35,13 @@ One additional novel prompt, run on GMI only (normal and ultrafast, 4 runs each)
 
 All requests were streamed. Per run:
 
-- **TTFT** — seconds from request start to the first streamed token.
-- **tok/s after the first token** — `completion_tokens / (total_s − ttft_s)`.
-- **end-to-end tok/s** — `completion_tokens / total_s`.
+- **TTFT**: seconds from request start to the first streamed token.
+- **tok/s after the first token**: `completion_tokens / (total_s − ttft_s)`.
+- **end-to-end tok/s**: `completion_tokens / total_s`.
 
 Medians are over successful runs only, per target and per prompt. Each headline ranking is the **average of the two shared-prompt medians**. `analyze.py` recomputes every published table from the raw JSONL files.
 
-**Why both metrics matter:** tok/s after the first token overstates delivery when a provider buffers the answer and then sends it in a burst — GMI ultrafast did that on the explanation prompt (four of five runs waited ~5.3–5.5 s for the first token, then delivered nearly the whole ~200-token answer within ~0.3 s). End-to-end tok/s includes the wait and is the more honest "time until I have the answer" measure; the after-first-token figure describes steady-state generation once tokens are actually flowing. Compare providers on both.
+**Why both metrics matter:** tok/s after the first token overstates delivery when a provider buffers the answer and then sends it in a burst: GMI ultrafast did that on the explanation prompt (four of five runs waited ~5.3–5.5 s for the first token, then delivered nearly the whole ~200-token answer within ~0.3 s). End-to-end tok/s includes the wait and is the more honest "time until I have the answer" measure; the after-first-token figure describes steady-state generation once tokens are actually flowing. Compare providers on both.
 
 ## Failure handling
 
@@ -59,6 +59,6 @@ Medians are over successful runs only, per target and per prompt. Each headline 
 
 - One day, one client, one network, one geographic vantage point; no repetition across days.
 - Small samples (4–5 runs per prompt); medians, not confidence intervals.
-- Fixed `max_tokens: 256` and temperature 0; the median-gap runs are capped generations, the escapement runs are natural completions, so per-prompt tok/s numbers are not comparable across prompts — only the like-for-like averages are ranked.
+- Fixed `max_tokens: 256` and temperature 0; the median-gap runs are capped generations, the escapement runs are natural completions, so per-prompt tok/s numbers are not comparable across prompts: only the like-for-like averages are ranked.
 - The novel prompt differs from the shared prompts (longer cap, reasoning on, GMI only) and is reported separately, not ranked.
 - Provider performance can change at any time; treat this as a snapshot of 10 December 2026.

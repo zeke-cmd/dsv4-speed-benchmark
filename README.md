@@ -11,7 +11,7 @@ Two shared prompts (a watch-escapement explanation and a median-gap Python funct
 The headline rankings are built from medians over successful runs per prompt, averaged across the two shared prompts. Two metrics are reported because they disagree in an instructive way:
 
 - **End-to-end tok/s** rewards providers that start delivering immediately.
-- **tok/s after the first token** overstates delivery when a provider buffers the answer and sends it in a burst — GMI ultrafast did exactly that on the explanation prompt, so read both tables.
+- **tok/s after the first token** overstates delivery when a provider buffers the answer and sends it in a burst: GMI ultrafast did exactly that on the explanation prompt, so read both tables.
 
 ## Repository layout
 
@@ -35,14 +35,14 @@ The headline rankings are built from medians over successful runs per prompt, av
 
 Each `.jsonl` file holds one JSON object per line, one line per request. Fields of interest:
 
-- `ok` — request succeeded; medians use successful runs only.
-- `ttft_s` — time to first streamed token (seconds).
-- `total_s` — total wall-clock time of the request.
-- `completion_tokens` — tokens returned (the median-gap prompt hit the 256-token cap, `finish: "length"`).
-- `finish` — `stop` (natural end) or `length` (token cap).
-- `tok_s` / `tok_s_after_first` — `completion_tokens / (total_s - ttft_s)`.
-- `tok_s_end_to_end` — `completion_tokens / total_s`.
-- `served` / `resp_model` — the provider and model id reported back by the API.
+- `ok`: request succeeded; medians use successful runs only.
+- `ttft_s`: time to first streamed token (seconds).
+- `total_s`: total wall-clock time of the request.
+- `completion_tokens`: tokens returned (the median-gap prompt hit the 256-token cap, `finish: "length"`).
+- `finish`: `stop` (natural end) or `length` (token cap).
+- `tok_s` / `tok_s_after_first`: `completion_tokens / (total_s - ttft_s)`.
+- `tok_s_end_to_end`: `completion_tokens / total_s`.
+- `served` / `resp_model`: the provider and model id reported back by the API.
 
 `python3 analyze.py` prints the detailed per-prompt medians, both headline rankings, and a check of the published values against the recomputed ones.
 
@@ -50,10 +50,10 @@ Each `.jsonl` file holds one JSON object per line, one line per request. Fields 
 
 The scripts are stdlib-only Python 3. Keys and the GMI endpoint are read from the environment and are never stored in this repository:
 
-- `OPENROUTER_API_KEY` — OpenRouter.
-- `MISTRAL_API_KEY` via a local `.env` (see `bench.py`) — Mistral direct.
-- `GMI_BASE_URL` — base URL of the GMI endpoint. It is kept private at GMI's request and must be supplied by whoever re-runs the GMI tests; the scripts append `/v1/chat/completions`.
-- `GMI_API_KEY`, or a local `.gmi_key` file (gitignored) — GMI key.
+- `OPENROUTER_API_KEY`: OpenRouter.
+- `MISTRAL_API_KEY` via a local `.env` (see `bench.py`): Mistral direct.
+- `GMI_BASE_URL`: base URL of the GMI endpoint. It is kept private at GMI's request and must be supplied by whoever re-runs the GMI tests; the scripts append `/v1/chat/completions`.
+- `GMI_API_KEY`, or a local `.gmi_key` file (gitignored): GMI key.
 
 Example:
 

@@ -1,4 +1,4 @@
-# Secrets and local files — never commit
+# Secrets and local files: never commit
 .gmi_key
 *.key
 .env

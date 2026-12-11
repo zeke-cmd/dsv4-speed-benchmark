@@ -1,9 +1,9 @@
-# DeepSeek V4.1 Flash speed tests — summary
+# DeepSeek V4.1 Flash speed tests (summary)
 
 Run date: 2026-12-10. Both prompts, 5 runs each per mode/route, streaming, `max_tokens: 256`, `temperature: 0`.
 
-- **TTFT** — seconds to first streamed token.
-- **tok/s** — `completion_tokens / (total_s - ttft_s)`.
+- **TTFT**: seconds to first streamed token.
+- **tok/s**: `completion_tokens / (total_s - ttft_s)`.
 - Medians are over successful runs only. Data: [gmi.jsonl](gmi.jsonl) (written this session), [openrouter-fast.jsonl](openrouter-fast.jsonl) (28 rows from earlier + 22 appended this session).
 
 ## GMI
@@ -20,7 +20,7 @@ Run date: 2026-12-10. Both prompts, 5 runs each per mode/route, streaming, `max_
 Notes:
 
 - **fast-service-tier showed no effect.** With `service_tier: "fast"` the responses never echoed a service tier, and latencies are indistinguishable from the `normal` mode (TTFT within ~0.02–0.06 s, tok/s within noise).
-- **ultrafast TTFT is prompt-dependent in this sample:** ~0.24–0.28 s on median-gap but consistently ~5.3–5.5 s on all 5 escapement runs — worse than every other GMI mode on that prompt, despite ~725 tok/s once generation starts.
+- **ultrafast TTFT is prompt-dependent in this sample:** ~0.24–0.28 s on median-gap but consistently ~5.3–5.5 s on all 5 escapement runs: worse than every other GMI mode on that prompt, despite ~725 tok/s once generation starts.
 
 ## OpenRouter fast routes (deepseek/deepseek-v4.1-flash-1017)
 
@@ -42,7 +42,7 @@ Provider serving was consistent across all runs of each route (from the `provide
 ## Failures
 
 - GMI: 30/30 runs succeeded (HTTP 200, no streaming errors).
-- OpenRouter: 50/50 rows in openrouter-fast.jsonl succeeded — the 28 collected earlier plus the 22 appended this session (crusoe median-gap runs 4–5; morph/fast and particle-ai/us/fast, both prompts, runs 1–5).
+- OpenRouter: 50/50 rows in openrouter-fast.jsonl succeeded: the 28 collected earlier plus the 22 appended this session (crusoe median-gap runs 4–5; morph/fast and particle-ai/us/fast, both prompts, runs 1–5).
 - No failed requests, no missing metrics. Baseten was not called.
 
 ## Caveats
@@ -68,7 +68,7 @@ Run date: 2026-12-10, data in [followup.jsonl](followup.jsonl) (written in one s
 Notes:
 
 - Reasoning was on by default: gmi-normal spent 260–343 reasoning tokens per run, gmi-ultrafast 260 on every run. One gmi-normal run hit the 1800-token cap (`finish: length`); all ultrafast runs ended naturally.
-- **gmi-ultrafast burst behavior:** only ~45–52 content chunks carry ~1.3k–1.5k tokens, so tok/s after the first token (~710) far overstates the real delivery rate; end-to-end tok/s (median ~403, and as low as 194 in one run) is the honest figure. TTFT was also bimodal — one run at 0.245 s, the others ~2.4 s and ~5.3–5.4 s.
+- **gmi-ultrafast burst behavior:** only ~45–52 content chunks carry ~1.3k–1.5k tokens, so tok/s after the first token (~710) far overstates the real delivery rate; end-to-end tok/s (median ~403, and as low as 194 in one run) is the honest figure. TTFT was also bimodal: one run at 0.245 s, the others ~2.4 s and ~5.3–5.4 s.
 - gmi-normal streamed fine-grained (677–821 chunks), so its post-first-token and end-to-end tok/s are close.
 
 ### OpenRouter: other providers on escapement and median-gap
@@ -98,7 +98,7 @@ Each route was served by a single provider on every successful run (from the str
 | modal | escapement | 2/4 | 0.654 / 0.644 | 132.3 / 136.0 | 92.1 / 92.8 | 88 (83–93) |
 | modal | median-gap | 4/4 | 0.622 / 0.618 | 223.6 / 229.8 | 137.5 / 147.2 | 54 (52–56) |
 
-Chunking caveat: relace (~5 chunks), modelrun and deepinfra (~17–25 chunks) batch their streamed output the same way GMI ultrafast does, so their tok/s after the first token overstates real delivery speed — compare against the end-to-end column. River, Cohere, Fireworks, Mistral, Together, Wafer and Modal stream at ~50–97 chunks, where the two measures are closer.
+Chunking caveat: relace (~5 chunks), modelrun and deepinfra (~17–25 chunks) batch their streamed output the same way GMI ultrafast does, so their tok/s after the first token overstates real delivery speed: compare against the end-to-end column. River, Cohere, Fireworks, Mistral, Together, Wafer and Modal stream at ~50–97 chunks, where the two measures are closer.
 
 ### Failures (follow-up)
 

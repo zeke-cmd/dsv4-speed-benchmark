@@ -2,7 +2,7 @@
 
 Streaming speed comparison of DeepSeek V4.1 Flash (`deepseek/deepseek-v4.1-flash-1017`) served by different providers and service tiers, measured on 10 December 2026.
 
-**Published report:** https://puri-adityakumar.github.io/dsv4-speed-benchmark/
+**Published report:** https://zeke-cmd.github.io/dsv4-speed-benchmark/
 
 ## What was measured
 

@@ -1,0 +1,6 @@
+# Secrets and local files — never commit
+.gmi_key
+*.key
+.env
+__pycache__/
+*.pyc

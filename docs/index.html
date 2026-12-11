@@ -7,122 +7,166 @@
 <style>
 @font-face { font-family: Geist; src: url("fonts/Geist.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: "Geist Mono"; src: url("fonts/GeistMono.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+:root {
+  color-scheme: light;
+  --surface: #fff; --border: #e4e4e7;
+  --text: #18181b; --text-2: #52525b; --muted: #71717a;
+  --accent: #db2777; --accent-text: #be185d; --accent-tint: #fdf2f8;
+  --bar: #9aa0aa; --bar-edge: #868c96; --bar-tint: #ececf1; --tint-edge: #a1a1aa; --pink-tint: #fbcfe8;
+  --grid: #f4f4f5; --baseline: #c8c8ce; --tick: #a1a1aa;
+  --vw: 68px; --gap: 12px;
+}
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; color-scheme: dark; }
+html { -webkit-text-size-adjust: 100%; }
 body {
-  margin: 0; background-color: #000; color: #ededed;
+  margin: 0; background: #fafafa; color: var(--text);
   font: 16px/1.6 Geist, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  background-image:
-    linear-gradient(to right, #1a1a1a 1px, transparent 1px),
-    linear-gradient(to bottom, #1a1a1a 1px, transparent 1px);
-  background-size: 80px 80px;
-  background-position: 40px 40px;
 }
 .mono, .kicker, .sub, .tag, .ptitle, .pnote, .rk, .nm, .v, .chip, .provs, .step .n, .step .d,
-.stat .k, .stat .who, .stat .note, .legend, .footnote, caption, th, td, code, footer, .toc a {
+.stat .k, .stat .who, .stat .note, .legend, .footnote, caption, th, td, code, footer, .toc a, .axis .tl {
   font-family: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 .wrap { max-width: 1180px; margin: 0 auto; padding: 36px 40px 84px; }
 header .top { display: flex; justify-content: flex-end; }
-.kicker { font-size: 14px; color: #8a8a8a; letter-spacing: .02em; }
-h1 { margin: 12px 0 0; font-size: clamp(34px, 5vw, 52px); font-weight: 600; letter-spacing: -.04em; color: #fff; line-height: 1.08; }
-.sub { margin: 12px 0 0; font-size: 14px; color: #8d8d8d; max-width: 74em; line-height: 1.75; }
+.kicker { font-size: 14px; color: var(--text-2); letter-spacing: .02em; }
+h1 { margin: 12px 0 0; font-size: clamp(34px, 5vw, 52px); font-weight: 600; letter-spacing: -.04em; color: var(--text); line-height: 1.08; }
+.sub { margin: 12px 0 0; font-size: 14px; color: var(--text-2); max-width: 74em; line-height: 1.75; }
 .toc { margin: 26px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
-.toc a { font-size: 12px; color: #bdbdbd; text-decoration: none; border: 1px solid #2a2a2a; background: rgba(0,0,0,.65); padding: 7px 13px; }
-.toc a:hover { border-color: #ff4f8d; color: #fff; }
+.toc a { font-size: 12px; color: var(--text-2); text-decoration: none; border: 1px solid var(--border); background: var(--surface); padding: 7px 13px; }
+.toc a:hover { border-color: var(--accent); color: var(--text); }
 
 section { margin-top: 76px; }
-.tag { margin: 0; font-size: 12px; color: #6f6f6f; letter-spacing: .12em; text-transform: uppercase; }
-h2 { margin: 8px 0 0; font-size: clamp(23px, 3vw, 31px); font-weight: 600; letter-spacing: -.03em; color: #fff; line-height: 1.2; }
-.lede { margin: 12px 0 0; color: #9a9a9a; max-width: 72em; font-size: 15px; }
-.lede strong { color: #ededed; }
+.tag { margin: 0; font-size: 12px; color: var(--muted); letter-spacing: .12em; text-transform: uppercase; }
+h2 { margin: 8px 0 0; font-size: clamp(23px, 3vw, 31px); font-weight: 600; letter-spacing: -.03em; color: var(--text); line-height: 1.2; }
+.lede { margin: 12px 0 0; color: var(--text-2); max-width: 72em; font-size: 15px; }
+.lede strong { color: var(--text); }
 p { margin: 0 0 12px; }
-a { color: #ff8ab8; text-decoration: none; }
+a { color: var(--accent-text); text-decoration: none; }
 a:hover { text-decoration: underline; }
-code { background: #151515; border: 1px solid #2a2a2a; border-radius: 4px; padding: .08em .35em; font-size: .88em; color: #d8d8d8; }
-ul.plain { margin: 14px 0 0; padding-left: 1.2em; color: #bdbdbd; }
+code { background: #f4f4f5; border: 1px solid var(--border); border-radius: 4px; padding: .08em .35em; font-size: .88em; color: var(--text); }
+ul.plain { margin: 14px 0 0; padding-left: 1.2em; color: var(--text-2); }
 ul.plain li { margin: 9px 0; }
-ul.plain strong { color: #fff; }
+ul.plain strong { color: var(--text); }
 
-.panel { margin-top: 22px; border: 1px solid #222; background: rgba(0,0,0,.55); padding: 18px 22px 14px; }
-.ptitle { font-size: 16px; color: #cfcfcf; }
-.pnote { font-size: 12px; color: #6f6f6f; margin-top: 4px; }
-.pfoot { margin: 14px 0 2px; font-family: "Geist Mono", ui-monospace, monospace; font-size: 12px; color: #6a6a6a; }
+.panel { margin-top: 22px; border: 1px solid var(--border); background: var(--surface); padding: 18px 22px 14px; }
+.ptitle { font-size: 16px; color: var(--text); }
+.pnote { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+/* plot surface: faint vertical gridlines, 0 baseline, rounded bars */
+.track {
+  flex: 1; height: 18px; position: relative;
+  background-image: repeating-linear-gradient(to right, var(--grid) 0, var(--grid) 1px, transparent 1px, transparent var(--step, 50%));
+  box-shadow: inset 1px 0 0 var(--baseline);
+}
+.fill { height: 100%; border-radius: 3px; min-width: 3px; }
+.fill.oth { background: var(--bar); border: 1px solid var(--bar-edge); border-left: none; }
+.fill.tint { background: var(--bar-tint); border: 1px solid var(--tint-edge); border-left: none; }
+.fill.gmi { background: var(--accent); }
+.fill.gmi.tint { background: var(--pink-tint); border: 1px solid var(--accent-text); border-left: none; }
 
 .rows { margin-top: 16px; }
-.row { display: flex; align-items: center; gap: 12px; padding: 5px 0; }
-.rk { width: 20px; font-size: 12px; color: #6f6f6f; text-align: right; flex: none; }
-.lg { width: 26px; height: 26px; border-radius: 6px; background: #111; border: 1px solid #2a2a2a; display: flex; align-items: center; justify-content: center; overflow: hidden; flex: none; }
+.row { display: flex; align-items: center; gap: var(--gap); padding: 5px 0; }
+.rk { width: 20px; font-size: 12px; color: var(--muted); text-align: right; flex: none; }
+.lg { width: 26px; height: 26px; border-radius: 6px; background: var(--surface); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; overflow: hidden; flex: none; }
 .lg img { width: 20px; height: 20px; object-fit: contain; }
-.nm { width: 160px; font-size: 13px; color: #cfcfcf; flex: none; white-space: nowrap; }
-.nm.pk { color: #ff4f8d; }
-.track { flex: 1; height: 18px; }
-.fill { height: 18px; border-radius: 0 3px 3px 0; }
-.fill.gmi { background: #ff4f8d; }
-.fill.oth { background: #3a3a3a; border: 1px solid #5a5a5a; border-left: none; }
-.fill.fade { opacity: .38; }
-.v { width: 68px; text-align: right; font-size: 14px; color: #fff; flex: none; font-variant-numeric: tabular-nums; }
-.v.dim { color: #8a8a8a; }
+.lg img.ink { filter: brightness(0) opacity(.72); }
+.lg img.ink-w { filter: invert(1) brightness(.15); }
+.nm { width: 160px; font-size: 13px; color: var(--text); flex: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nm.pk { color: var(--accent-text); }
+.v { width: var(--vw); text-align: right; font-size: 14px; color: var(--text); flex: none; font-variant-numeric: tabular-nums; }
+.v.dim { color: var(--text-2); font-size: 13px; }
+.v.sm { font-size: 12.5px; line-height: 1; }
 
-.legend { margin-top: 14px; display: flex; gap: 24px; flex-wrap: wrap; font-size: 12.5px; color: #9a9a9a; }
+.legend { margin-top: 14px; display: flex; gap: 24px; flex-wrap: wrap; font-size: 12.5px; color: var(--text-2); }
 .legend .item { white-space: nowrap; }
 .sw { display: inline-block; width: 12px; height: 12px; margin-right: 8px; vertical-align: -1px; }
+.seed { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--text-2); margin-right: 9px; }
+.seed.pk { background: var(--accent); }
+.seed.dia { width: 8px; height: 8px; border-radius: 1px; transform: rotate(45deg); }
 
+/* two-series rows: value column sits inside each line, so the axis offsets by it */
 .hrows { margin-top: 10px; }
-.hrow { display: flex; align-items: center; gap: 12px; padding: 13px 0; }
-.hrow + .hrow { border-top: 1px solid #191919; }
+.hrow { display: flex; align-items: center; gap: var(--gap); padding: 13px 0; }
+.hrow + .hrow { border-top: 1px solid var(--border); }
 .htracks { flex: 1; display: flex; flex-direction: column; gap: 7px; min-width: 0; }
-.tline { display: flex; align-items: center; gap: 12px; }
-.tline .track { flex: 1; height: 14px; background-image: repeating-linear-gradient(to right, #1c1c1c 0, #1c1c1c 1px, transparent 1px, transparent 8.3333%); }
-.tline .fill { height: 14px; }
+.tline { display: flex; align-items: center; gap: var(--gap); }
+.tline .track { height: 14px; }
+
+/* TTFT dots: stick from the 0 baseline, dot on the value */
+.stick { position: absolute; left: 0; top: 50%; height: 2px; transform: translateY(-50%); background: var(--bar); border-radius: 0 2px 2px 0; }
+.stick.gmi { background: var(--accent); opacity: .45; }
+.dot { position: absolute; top: 50%; width: 9px; height: 9px; border-radius: 50%; transform: translate(-50%, -50%); background: var(--text-2); box-shadow: 0 0 0 1.5px var(--surface); }
+.dot.gmi { background: var(--accent); }
+.dot.dia { width: 8px; height: 8px; border-radius: 1px; transform: translate(-50%, -50%) rotate(45deg); }
+
+/* axis row: same flex anatomy as the rows, spacers keep the column widths */
+.axrow { display: flex; align-items: flex-start; gap: var(--gap); margin-top: 8px; }
+.axrow .sp { background: none; border: 0; height: 0; }
+.axwrap { flex: 1; min-width: 0; padding-right: calc(var(--vw) + var(--gap)); }
+.axis { flex: 1; position: relative; height: 26px; min-width: 0; border-top: 1px solid var(--baseline); }
+.axis .tl { position: absolute; top: 7px; transform: translateX(-50%); font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.axis .tl.er { transform: translateX(-100%); }
+.axis .tk { position: absolute; top: 0; width: 1px; height: 5px; background: var(--tick); }
 
 .stats { margin-top: 22px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-.stat { border: 1px solid #222; background: rgba(0,0,0,.55); padding: 16px 18px 14px; }
-.stat .k { font-size: 11px; letter-spacing: .09em; text-transform: uppercase; color: #6f6f6f; }
-.stat .v2 { margin-top: 8px; font-family: Geist, sans-serif; font-size: 30px; font-weight: 600; letter-spacing: -.02em; color: #fff; }
-.stat .v2.pk { color: #ff4f8d; }
-.stat .who { margin-top: 6px; font-size: 12.5px; color: #cfcfcf; }
-.stat .note { margin-top: 4px; font-size: 11.5px; color: #6f6f6f; line-height: 1.55; }
+.stat { border: 1px solid var(--border); background: var(--surface); padding: 16px 18px 14px; }
+.stat .k { font-size: 11px; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+.stat .v2 { margin-top: 8px; font-family: Geist, sans-serif; font-size: 30px; font-weight: 600; letter-spacing: -.02em; color: var(--text); }
+.stat .v2.pk { color: var(--accent-text); }
+.stat .who { margin-top: 6px; font-size: 12.5px; color: var(--text); }
+.stat .note { margin-top: 4px; font-size: 11.5px; color: var(--muted); line-height: 1.55; }
 
 .flow { margin-top: 26px; display: flex; align-items: stretch; }
-.step { flex: 1; border: 1px solid #2a2a2a; background: rgba(0,0,0,.65); padding: 18px 16px; }
-.step .n { font-size: 13px; color: #ff4f8d; }
-.step .t { margin-top: 10px; font-family: Geist, sans-serif; font-size: 20px; font-weight: 600; letter-spacing: -.02em; color: #fff; line-height: 1.2; }
-.step .d { margin-top: 10px; font-size: 12px; color: #9a9a9a; line-height: 1.6; }
-.arr { width: 40px; display: flex; align-items: center; justify-content: center; color: #5a5a5a; font-family: "Geist Mono", monospace; font-size: 22px; flex: none; }
-.provs { margin-top: 22px; display: flex; gap: 10px; flex-wrap: wrap; font-size: 12.5px; color: #bdbdbd; }
-.chip { border: 1px solid #2a2a2a; padding: 6px 12px; background: rgba(0,0,0,.65); }
-.chip.g { border-color: #ff4f8d; color: #fff; }
+.step { flex: 1; border: 1px solid var(--border); background: var(--surface); padding: 18px 16px; }
+.step .n { font-size: 13px; color: var(--accent-text); }
+.step .t { margin-top: 10px; font-family: Geist, sans-serif; font-size: 20px; font-weight: 600; letter-spacing: -.02em; color: var(--text); line-height: 1.2; }
+.step .d { margin-top: 10px; font-size: 12px; color: var(--text-2); line-height: 1.6; }
+.arr { width: 40px; display: flex; align-items: center; justify-content: center; color: #a1a1aa; font-family: "Geist Mono", monospace; font-size: 22px; flex: none; }
+.provs { margin-top: 22px; display: flex; gap: 10px; flex-wrap: wrap; font-size: 12.5px; color: var(--text-2); }
+.chip { border: 1px solid var(--border); padding: 6px 12px; background: var(--surface); }
+.chip.g { border-color: var(--accent); color: var(--accent-text); }
 
-.callout { margin-top: 18px; border: 1px solid #2a2a2a; border-left: 3px solid #ff4f8d; background: rgba(255,79,141,.05); padding: 14px 18px; color: #cfcfcf; }
-.callout strong { color: #fff; }
+.callout { margin-top: 18px; border: 1px solid var(--border); border-left: 3px solid var(--accent); background: var(--accent-tint); padding: 14px 18px; color: var(--text); }
+.callout strong { color: var(--text); }
 
-.tablecard { margin-top: 18px; border: 1px solid #222; background: rgba(0,0,0,.55); padding: 4px 18px 12px; overflow-x: auto; }
-table { border-collapse: collapse; width: 100%; font-size: 12.5px; color: #cfcfcf; margin: 10px 0 6px; }
-caption { caption-side: top; text-align: left; font-size: 12px; color: #6f6f6f; padding: 10px 2px 6px; }
-th, td { padding: 7px 10px; text-align: left; border-bottom: 1px solid #1a1a1a; }
-thead th { font-size: 10.5px; font-weight: 500; text-transform: uppercase; letter-spacing: .07em; color: #8a8a8a; border-bottom: 1px solid #2a2a2a; white-space: nowrap; }
+.tablecard { margin-top: 18px; border: 1px solid var(--border); background: var(--surface); padding: 4px 18px 12px; overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 12.5px; color: var(--text); margin: 10px 0 6px; }
+caption { caption-side: top; text-align: left; font-size: 12px; color: var(--muted); padding: 10px 2px 6px; }
+th, td { padding: 7px 10px; text-align: left; border-bottom: 1px solid #f4f4f5; }
+thead th { font-size: 10.5px; font-weight: 500; text-transform: uppercase; letter-spacing: .07em; color: var(--text-2); border-bottom: 1px solid var(--border); white-space: nowrap; }
 td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
-tbody tr:hover td { background: rgba(255,255,255,.025); }
-tr.top td { background: rgba(255,255,255,.04); }
-tr.top td:first-child { color: #fff; }
-.pk { color: #ff4f8d; }
-.badge { display: inline-block; padding: 1px 8px; border: 1px solid #2a2a2a; border-radius: 3px; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: #9a9a9a; white-space: nowrap; }
-.badge.u { border-color: #ff4f8d; color: #ff4f8d; }
+tbody tr:hover td { background: rgba(0,0,0,.03); }
+tr.top td { background: #f7f7f8; }
+tr.top td:first-child { color: var(--text); }
+.pk { color: var(--accent-text); }
+.badge { display: inline-block; padding: 1px 8px; border: 1px solid var(--border); border-radius: 3px; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-2); white-space: nowrap; }
+.badge.u { border-color: var(--accent); color: var(--accent-text); }
 
-.footnote { font-size: 11.5px; color: #6f6f6f; margin: 12px 2px 0; line-height: 1.65; }
-footer { margin-top: 76px; padding-top: 20px; border-top: 1px solid #222; font-size: 12px; color: #6a6a6a; line-height: 1.75; }
+.footnote { font-size: 11.5px; color: var(--muted); margin: 12px 2px 0; line-height: 1.65; }
+footer { margin-top: 76px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); line-height: 1.75; }
 
 @media (max-width: 880px) {
+  :root { --vw: 58px; }
   .wrap { padding: 28px 18px 64px; }
   .stats { grid-template-columns: 1fr; }
   .nm { width: 118px; font-size: 12px; }
-  .v { width: 58px; font-size: 12.5px; }
+  .v { font-size: 12.5px; }
   .lg { width: 22px; height: 22px; }
   .lg img { width: 16px; height: 16px; }
   .flow { flex-direction: column; }
   .arr { width: auto; height: 30px; transform: rotate(90deg); }
-  .hrow { flex-wrap: wrap; }
+  .axis .tl.alt { display: none; }
+  .axis .tl.pn { display: none; }
+  .axis .tl { font-size: 10px; }
+}
+
+@media (max-width: 620px) {
+  :root { --vw: 46px; --gap: 8px; }
+  .lg { display: none; }
+  .nm { width: 96px; font-size: 11.5px; }
+  .v.sm { font-size: 11.5px; }
+  .rk { width: 16px; }
+  .axrow .rk.sp { width: 16px; }
 }
 </style>
 </head>
@@ -130,20 +174,21 @@ footer { margin-top: 76px; padding-top: 20px; border-top: 1px solid #222; font-s
 <div class="wrap">
 
 <header>
-  <div class="top"><div class="kicker">DeepSeek V4.1 Flash &middot; Dec 10, 2026 &middot; measured</div></div>
+  <div class="top"><div class="kicker">DeepSeek V4.1 Flash &middot; Dec 10, 2026</div></div>
   <h1>DeepSeek V4.1 Flash: Inference Speed Benchmark</h1>
-  <p class="sub">How fast the same model streams from different providers and service tiers:
-  five OpenRouter fast-tagged routes, GMI's normal and ultrafast endpoints, ten standard OpenRouter routes,
-  and one direct provider API. Two shared prompts, medians over successful runs.</p>
+  <p class="sub">The same model streaming from different providers and service tiers: five OpenRouter fast routes,
+  GMI's normal and ultrafast endpoints, ten standard OpenRouter routes, one direct API. Two prompts, medians over successful runs.</p>
   <nav class="toc">
     <a href="#overview">overview</a>
     <a href="#method">method</a>
     <a href="#ranking-1">ranking 1</a>
     <a href="#ranking-2">ranking 2</a>
     <a href="#head-to-head">head to head</a>
+    <a href="#ttft">ttft</a>
     <a href="#details">detailed results</a>
     <a href="#novel">novel prompt test</a>
     <a href="#notes">notes</a>
+    <a href="#data">data</a>
   </nav>
 </header>
 
@@ -151,82 +196,81 @@ footer { margin-top: 76px; padding-top: 20px; border-top: 1px solid #222; font-s
   <p class="tag">01 &middot; overview</p>
   <h2>Overview</h2>
   <p class="lede">
-  This is a small, honest speed comparison of <strong>DeepSeek V4.1 Flash</strong> served by different providers and service tiers:
+  Inference speed for <strong>DeepSeek V4.1 Flash</strong> across providers and service tiers:
   five OpenRouter fast-tagged routes (Together, Morph, Modal, Particle AI, Crusoe), GMI's normal and ultrafast endpoints,
-  a requested-but-ineffective GMI <code>fast</code> service tier, ten standard (non-fast) OpenRouter routes, and one direct provider API.
-  Every request used the same two shared prompts and settings; results are medians over successful runs.
+  a GMI <code>fast</code> tier that was requested but had no effect, ten standard OpenRouter routes, one direct API.
+  Same two prompts and settings; medians over successful runs.
   </p>
-  <p class="lede">The two headline rankings below <strong>disagree, and the disagreement is the finding</strong>:</p>
+  <p class="lede">The two rankings below disagree:</p>
   <ul class="plain">
-    <li>By <strong>end-to-end tok/s</strong> (how fast you actually have the whole answer), the OpenRouter fast routes lead; GMI ultrafast drops to 5th because it buffered ~5.3&nbsp;s before the first token on the explanation prompt.</li>
-    <li>By <strong>tok/s after the first token</strong> (steady-state generation), GMI ultrafast leads by a wide margin, but that metric overstates delivery for a provider that buffers and then sends the answer in a burst, which GMI ultrafast did on the explanation prompt.</li>
-    <li>GMI normal was the slowest tested route end-to-end (62.0&nbsp;tok/s average), roughly 6.7&times; slower than the fastest route.</li>
+    <li>By <strong>end-to-end tok/s</strong> (how fast the full answer arrives), the OpenRouter fast routes lead; GMI ultrafast is 5th, having buffered ~5.3&nbsp;s before its first token on the explanation prompt.</li>
+    <li>By <strong>tok/s after the first token</strong> (generation speed), GMI ultrafast leads clearly, but that metric overstates delivery when a provider buffers and then bursts.</li>
+    <li>GMI normal was slowest end-to-end (62.0&nbsp;tok/s), roughly 6.7&times; slower than the fastest route.</li>
   </ul>
   <div class="stats">
     <div class="stat">
       <div class="k">Fastest end-to-end</div>
       <div class="v2">417.1 tok/s</div>
       <div class="who">OpenRouter: Together (fast)</div>
-      <div class="note">Average of the two shared-prompt medians.</div>
     </div>
     <div class="stat">
       <div class="k">Fastest after the first token</div>
       <div class="v2 pk">1086.4 tok/s</div>
       <div class="who">GMI ultrafast</div>
-      <div class="note">Buffered, then burst: only 287.9 tok/s end-to-end.</div>
+      <div class="note">Buffered before sending: 287.9 tok/s end-to-end.</div>
     </div>
     <div class="stat">
       <div class="k">Slowest tested end-to-end</div>
       <div class="v2">62.0 tok/s</div>
       <div class="who">GMI normal</div>
-      <div class="note">Roughly 6.7&times; slower than the fastest route.</div>
     </div>
   </div>
 </section>
 
 <section id="method">
   <p class="tag">02 &middot; method</p>
-  <h2>Method (summary)</h2>
+  <h2>Method</h2>
   <div class="flow">
-    <div class="step"><div class="n">01</div><div class="t">Two prompts</div><div class="d">a 180-word watch-escapement explanation (ends naturally) and a median-gap python function (hit the 256-token cap on every run), identical for every provider</div></div><div class="arr">&rarr;</div>
-    <div class="step"><div class="n">02</div><div class="t">Same settings</div><div class="d">max_tokens: 256, temperature: 0, streamed, reasoning disabled</div></div><div class="arr">&rarr;</div>
-    <div class="step"><div class="n">03</div><div class="t">Run it several times</div><div class="d">5 runs per prompt per target, 4 for the ten standard openrouter routes and the extra gmi test below</div></div><div class="arr">&rarr;</div>
-    <div class="step"><div class="n">04</div><div class="t">Measure three things</div><div class="d">time to first token (ttft), tok/s after the first token, and end-to-end tok/s</div></div><div class="arr">&rarr;</div>
-    <div class="step"><div class="n">05</div><div class="t">Take the median</div><div class="d">one number per provider per prompt; each ranking below is the average of the two per-prompt medians</div></div>
+    <div class="step"><div class="n">01</div><div class="t">Two prompts</div><div class="d">a 180-word watch-escapement explanation and a median-gap Python function that hits the 256-token cap every run</div></div><div class="arr">&rarr;</div>
+    <div class="step"><div class="n">02</div><div class="t">Same settings</div><div class="d">max_tokens 256, temperature 0, streamed, reasoning off</div></div><div class="arr">&rarr;</div>
+    <div class="step"><div class="n">03</div><div class="t">Runs per target</div><div class="d">5 per prompt; 4 for the ten standard OpenRouter routes and the novel GMI test below</div></div><div class="arr">&rarr;</div>
+    <div class="step"><div class="n">04</div><div class="t">Three measures</div><div class="d">TTFT, tok/s after the first token, end-to-end tok/s</div></div><div class="arr">&rarr;</div>
+    <div class="step"><div class="n">05</div><div class="t">Median per prompt</div><div class="d">one number per route per prompt; each ranking averages the two</div></div>
   </div>
   <div class="provs"><span class="chip g">GMI ultrafast</span><span class="chip">Modal fast</span><span class="chip">Morph fast</span><span class="chip">Together fast</span><span class="chip">Crusoe fast</span><span class="chip">Particle AI fast</span><span class="chip">Mistral</span><span class="chip">Mistral direct</span><span class="chip">Relace</span><span class="chip">Together</span><span class="chip">GMI normal</span><span class="chip">River</span><span class="chip">Fireworks</span><span class="chip">ModelRun</span><span class="chip">Modal</span><span class="chip">DeepInfra</span><span class="chip">Cohere</span><span class="chip">Wafer</span></div>
-  <p class="footnote">Formulas: tok/s after the first token = completion tokens / (total &minus; TTFT); end-to-end tok/s = completion tokens / total time.
-  Full details, prompts, and caveats: <a href="https://github.com/zeke-cmd/dsv4-speed-benchmark/blob/main/METHODS.md">METHODS.md</a>.</p>
+  <p class="footnote">Formulas: after the first token = completion tokens / (total &minus; TTFT); end-to-end = completion tokens / total time.
+  Prompts and caveats: <a href="https://github.com/zeke-cmd/dsv4-speed-benchmark/blob/main/METHODS.md">METHODS.md</a>.</p>
 </section>
 
 <section id="ranking-1">
   <p class="tag">03 &middot; ranking 1</p>
   <h2>Ranking 1: End-to-end median tok/s</h2>
-  <p class="lede">Average of the two shared-prompt medians (completion tokens / total time), fastest to slowest. This is how fast you actually have the whole answer. GMI ultrafast is highlighted in pink; every other provider is gray.</p>
+  <p class="lede">Average of the two prompt medians (completion tokens / total time), fastest to slowest.</p>
 
-  <div class="panel">
+  <div class="panel" style="--step:22.2222%">
     <div class="ptitle">end-to-end median tok/s</div>
-    <div class="pnote">measure: end-to-end &middot; completion tokens / total time &middot; average of the two shared-prompt medians &middot; higher is better</div>
+    <div class="pnote">completion tokens / total time &middot; two-prompt average &middot; scale 0 to 450 tok/s, gridline every 100</div>
     <div class="pnote">pink = GMI ultrafast &middot; gray = every other provider</div>
-    <div class="rows" role="img" aria-label="End-to-end median tok/s, average of the two shared-prompt medians, horizontal bars fastest to slowest, GMI ultrafast in pink and every other provider in gray">
-<div class="row"><div class="rk">1</div><div class="lg"><img src="logos/together.png" alt="Together fast logo"></div><div class="nm">Together fast</div><div class="track"><div class="fill oth" style="width:100.00%" title="OpenRouter: Together (fast): 417.1 tok/s end-to-end (fast)"></div></div><div class="v">417.1</div></div>
-<div class="row"><div class="rk">2</div><div class="lg"><img src="logos/morph.svg" alt="Morph fast logo"></div><div class="nm">Morph fast</div><div class="track"><div class="fill oth" style="width:96.62%" title="OpenRouter: Morph (fast): 403.0 tok/s end-to-end (fast)"></div></div><div class="v">403.0</div></div>
-<div class="row"><div class="rk">3</div><div class="lg"><img src="logos/modal.svg" alt="Modal fast logo"></div><div class="nm">Modal fast</div><div class="track"><div class="fill oth" style="width:95.59%" title="OpenRouter: Modal (fast): 398.7 tok/s end-to-end (fast)"></div></div><div class="v">398.7</div></div>
-<div class="row"><div class="rk">4</div><div class="lg"><img src="logos/particle.png" alt="Particle AI fast logo"></div><div class="nm">Particle AI fast</div><div class="track"><div class="fill oth" style="width:74.30%" title="OpenRouter: Particle AI (fast): 309.9 tok/s end-to-end (fast)"></div></div><div class="v">309.9</div></div>
-<div class="row"><div class="rk">5</div><div class="lg"><img src="logos/gmi-icon.png" alt="GMI ultrafast logo"></div><div class="nm pk">GMI ultrafast</div><div class="track"><div class="fill gmi" style="width:69.02%" title="GMI ultrafast: 287.9 tok/s end-to-end (ultrafast)"></div></div><div class="v">287.9</div></div>
-<div class="row"><div class="rk">6</div><div class="lg"><img src="logos/crusoe.png" alt="Crusoe fast logo"></div><div class="nm">Crusoe fast</div><div class="track"><div class="fill oth" style="width:57.35%" title="OpenRouter: Crusoe (fast): 239.2 tok/s end-to-end (fast)"></div></div><div class="v">239.2</div></div>
-<div class="row"><div class="rk">7</div><div class="lg"><img src="logos/mistral.png" alt="Mistral logo"></div><div class="nm">Mistral</div><div class="track"><div class="fill oth" style="width:44.74%" title="OpenRouter: Mistral: 186.6 tok/s end-to-end (normal)"></div></div><div class="v">186.6</div></div>
-<div class="row"><div class="rk">8</div><div class="lg"><img src="logos/mistral.png" alt="Mistral direct logo"></div><div class="nm">Mistral direct</div><div class="track"><div class="fill oth" style="width:44.71%" title="Mistral (direct): 186.5 tok/s end-to-end (normal)"></div></div><div class="v">186.5</div></div>
-<div class="row"><div class="rk">9</div><div class="lg"><img src="logos/together.png" alt="Together logo"></div><div class="nm">Together</div><div class="track"><div class="fill oth" style="width:39.22%" title="OpenRouter: Together: 163.6 tok/s end-to-end (normal)"></div></div><div class="v">163.6</div></div>
-<div class="row"><div class="rk">10</div><div class="lg"><img src="logos/fireworks.png" alt="Fireworks logo"></div><div class="nm">Fireworks</div><div class="track"><div class="fill oth" style="width:34.52%" title="OpenRouter: Fireworks: 144.0 tok/s end-to-end (normal)"></div></div><div class="v">144.0</div></div>
-<div class="row"><div class="rk">11</div><div class="lg"><img src="logos/relace.svg" alt="Relace logo"></div><div class="nm">Relace</div><div class="track"><div class="fill oth" style="width:33.97%" title="OpenRouter: Relace: 141.7 tok/s end-to-end (normal)"></div></div><div class="v">141.7</div></div>
-<div class="row"><div class="rk">12</div><div class="lg"><img src="logos/river.png" alt="River logo"></div><div class="nm">River</div><div class="track"><div class="fill oth" style="width:33.13%" title="OpenRouter: River: 138.2 tok/s end-to-end (normal)"></div></div><div class="v">138.2</div></div>
-<div class="row"><div class="rk">13</div><div class="lg"><img src="logos/deepinfra.png" alt="DeepInfra logo"></div><div class="nm">DeepInfra</div><div class="track"><div class="fill oth" style="width:28.60%" title="OpenRouter: DeepInfra: 119.3 tok/s end-to-end (normal)"></div></div><div class="v">119.3</div></div>
-<div class="row"><div class="rk">14</div><div class="lg"><img src="logos/modal.svg" alt="Modal logo"></div><div class="nm">Modal</div><div class="track"><div class="fill oth" style="width:27.52%" title="OpenRouter: Modal: 114.8 tok/s end-to-end (normal)"></div></div><div class="v">114.8</div></div>
-<div class="row"><div class="rk">15</div><div class="lg"><img src="logos/cohere.png" alt="Cohere logo"></div><div class="nm">Cohere</div><div class="track"><div class="fill oth" style="width:25.27%" title="OpenRouter: Cohere: 105.4 tok/s end-to-end (normal)"></div></div><div class="v">105.4</div></div>
-<div class="row"><div class="rk">16</div><div class="lg"><img src="logos/wafer.png" alt="Wafer logo"></div><div class="nm">Wafer</div><div class="track"><div class="fill oth" style="width:25.05%" title="OpenRouter: Wafer: 104.5 tok/s end-to-end (normal)"></div></div><div class="v">104.5</div></div>
-<div class="row"><div class="rk">17</div><div class="lg"><img src="logos/modelrun.svg" alt="ModelRun logo"></div><div class="nm">ModelRun</div><div class="track"><div class="fill oth" style="width:23.04%" title="OpenRouter: ModelRun: 96.1 tok/s end-to-end (normal)"></div></div><div class="v">96.1</div></div>
-<div class="row"><div class="rk">18</div><div class="lg"><img src="logos/gmi-icon.png" alt="GMI normal logo"></div><div class="nm">GMI normal</div><div class="track"><div class="fill oth" style="width:14.86%" title="GMI normal: 62.0 tok/s end-to-end (normal)"></div></div><div class="v">62.0</div></div>
+    <div class="rows" role="img" aria-label="Bar chart: end-to-end tok/s, scale 0 to 450, 18 routes, GMI ultrafast in pink">
+<div class="row"><div class="rk">1</div><div class="lg"><img src="logos/together.png" alt="" class="ink"></div><div class="nm">Together fast</div><div class="track"><div class="fill oth" style="width:92.69%" title="OpenRouter: Together (fast): 417.1 tok/s end-to-end (fast)"></div></div><div class="v">417.1</div></div>
+<div class="row"><div class="rk">2</div><div class="lg"><img src="logos/morph.svg" alt=""></div><div class="nm">Morph fast</div><div class="track"><div class="fill oth" style="width:89.56%" title="OpenRouter: Morph (fast): 403.0 tok/s end-to-end (fast)"></div></div><div class="v">403.0</div></div>
+<div class="row"><div class="rk">3</div><div class="lg"><img src="logos/modal.svg" alt=""></div><div class="nm">Modal fast</div><div class="track"><div class="fill oth" style="width:88.60%" title="OpenRouter: Modal (fast): 398.7 tok/s end-to-end (fast)"></div></div><div class="v">398.7</div></div>
+<div class="row"><div class="rk">4</div><div class="lg"><img src="logos/particle.png" alt=""></div><div class="nm">Particle AI fast</div><div class="track"><div class="fill oth" style="width:68.87%" title="OpenRouter: Particle AI (fast): 309.9 tok/s end-to-end (fast)"></div></div><div class="v">309.9</div></div>
+<div class="row"><div class="rk">5</div><div class="lg"><img src="logos/gmi-icon.png" alt=""></div><div class="nm pk">GMI ultrafast</div><div class="track"><div class="fill gmi" style="width:63.98%" title="GMI ultrafast: 287.9 tok/s end-to-end (ultrafast)"></div></div><div class="v">287.9</div></div>
+<div class="row"><div class="rk">6</div><div class="lg"><img src="logos/crusoe.png" alt=""></div><div class="nm">Crusoe fast</div><div class="track"><div class="fill oth" style="width:53.16%" title="OpenRouter: Crusoe (fast): 239.2 tok/s end-to-end (fast)"></div></div><div class="v">239.2</div></div>
+<div class="row"><div class="rk">7</div><div class="lg"><img src="logos/mistral.png" alt=""></div><div class="nm">Mistral</div><div class="track"><div class="fill oth" style="width:41.47%" title="OpenRouter: Mistral: 186.6 tok/s end-to-end (normal)"></div></div><div class="v">186.6</div></div>
+<div class="row"><div class="rk">8</div><div class="lg"><img src="logos/mistral.png" alt=""></div><div class="nm">Mistral direct</div><div class="track"><div class="fill oth" style="width:41.44%" title="Mistral (direct): 186.5 tok/s end-to-end (normal)"></div></div><div class="v">186.5</div></div>
+<div class="row"><div class="rk">9</div><div class="lg"><img src="logos/together.png" alt="" class="ink"></div><div class="nm">Together</div><div class="track"><div class="fill oth" style="width:36.36%" title="OpenRouter: Together: 163.6 tok/s end-to-end (normal)"></div></div><div class="v">163.6</div></div>
+<div class="row"><div class="rk">10</div><div class="lg"><img src="logos/fireworks.png" alt="" class="ink"></div><div class="nm">Fireworks</div><div class="track"><div class="fill oth" style="width:32.00%" title="OpenRouter: Fireworks: 144.0 tok/s end-to-end (normal)"></div></div><div class="v">144.0</div></div>
+<div class="row"><div class="rk">11</div><div class="lg"><img src="logos/relace.svg" alt="" class="ink-w"></div><div class="nm">Relace</div><div class="track"><div class="fill oth" style="width:31.49%" title="OpenRouter: Relace: 141.7 tok/s end-to-end (normal)"></div></div><div class="v">141.7</div></div>
+<div class="row"><div class="rk">12</div><div class="lg"><img src="logos/river.png" alt=""></div><div class="nm">River</div><div class="track"><div class="fill oth" style="width:30.71%" title="OpenRouter: River: 138.2 tok/s end-to-end (normal)"></div></div><div class="v">138.2</div></div>
+<div class="row"><div class="rk">13</div><div class="lg"><img src="logos/deepinfra.png" alt="" class="ink"></div><div class="nm">DeepInfra</div><div class="track"><div class="fill oth" style="width:26.51%" title="OpenRouter: DeepInfra: 119.3 tok/s end-to-end (normal)"></div></div><div class="v">119.3</div></div>
+<div class="row"><div class="rk">14</div><div class="lg"><img src="logos/modal.svg" alt=""></div><div class="nm">Modal</div><div class="track"><div class="fill oth" style="width:25.51%" title="OpenRouter: Modal: 114.8 tok/s end-to-end (normal)"></div></div><div class="v">114.8</div></div>
+<div class="row"><div class="rk">15</div><div class="lg"><img src="logos/cohere.png" alt=""></div><div class="nm">Cohere</div><div class="track"><div class="fill oth" style="width:23.42%" title="OpenRouter: Cohere: 105.4 tok/s end-to-end (normal)"></div></div><div class="v">105.4</div></div>
+<div class="row"><div class="rk">16</div><div class="lg"><img src="logos/wafer.png" alt="" class="ink"></div><div class="nm">Wafer</div><div class="track"><div class="fill oth" style="width:23.22%" title="OpenRouter: Wafer: 104.5 tok/s end-to-end (normal)"></div></div><div class="v">104.5</div></div>
+<div class="row"><div class="rk">17</div><div class="lg"><img src="logos/modelrun.svg" alt=""></div><div class="nm">ModelRun</div><div class="track"><div class="fill oth" style="width:21.36%" title="OpenRouter: ModelRun: 96.1 tok/s end-to-end (normal)"></div></div><div class="v">96.1</div></div>
+<div class="row"><div class="rk">18</div><div class="lg"><img src="logos/gmi-icon.png" alt=""></div><div class="nm">GMI normal</div><div class="track"><div class="fill oth" style="width:13.78%" title="GMI normal: 62.0 tok/s end-to-end (normal)"></div></div><div class="v">62.0</div></div>
+      <div class="axrow"><div class="rk sp"></div><div class="lg sp"></div><div class="nm sp"></div><div class="axis"><i class="tk" style="left:0.0000%"></i><i class="tk" style="left:22.2222%"></i><i class="tk" style="left:44.4444%"></i><i class="tk" style="left:66.6667%"></i><i class="tk" style="left:88.8889%"></i><i class="tk" style="left:100.0000%"></i><span class="tl" style="left:0.0000%">0</span><span class="tl alt" style="left:22.2222%">100</span><span class="tl" style="left:44.4444%">200</span><span class="tl alt" style="left:66.6667%">300</span><span class="tl pn" style="left:88.8889%">400</span><span class="tl er" style="left:100.0000%">450</span></div><div class="v sp"></div></div>
     </div>
   </div>
 <div class="tablecard"><table><caption>End-to-end tok/s, DeepSeek V4.1 Flash, 10 Dec 2026</caption><thead><tr><th>#</th><th>Provider / route</th><th>Mode</th><th class="n">Escapement</th><th class="n">Median-gap</th><th class="n">Avg of medians</th><th class="n">Runs (e/g)</th></tr></thead><tbody>
@@ -255,33 +299,33 @@ footer { margin-top: 76px; padding-top: 20px; border-top: 1px solid #222; font-s
 <section id="ranking-2">
   <p class="tag">04 &middot; ranking 2</p>
   <h2>Ranking 2: Median tok/s after the first token</h2>
-  <p class="lede">Same average (the two shared-prompt medians of completion tokens / (total&nbsp;&minus;&nbsp;TTFT)), fastest to slowest. This is steady-state generation speed, not time-to-answer: a provider that buffers and then bursts (GMI ultrafast on the explanation prompt) looks far better here than it delivers.</p>
+  <p class="lede">Same two-prompt average, taken after the first token, fastest to slowest. Generation speed once tokens flow, not time-to-answer: a provider that buffers and then bursts looks faster here than it is.</p>
 
-  <div class="panel">
+  <div class="panel" style="--step:9.0909%">
     <div class="ptitle">median tok/s after the first token</div>
-    <div class="pnote">measure: tok/s after the first token &middot; completion tokens / (total &minus; TTFT) &middot; average of the two shared-prompt medians &middot; higher is better</div>
+    <div class="pnote">completion tokens / (total &minus; TTFT) &middot; two-prompt average &middot; scale 0 to 1,100 tok/s, gridline every 100</div>
     <div class="pnote">pink = GMI ultrafast &middot; gray = every other provider</div>
-    <div class="rows" role="img" aria-label="Median tok/s after the first token, average of the two shared-prompt medians, horizontal bars fastest to slowest, GMI ultrafast in pink and every other provider in gray">
-<div class="row"><div class="rk">1</div><div class="lg"><img src="logos/gmi-icon.png" alt="GMI ultrafast logo"></div><div class="nm pk">GMI ultrafast</div><div class="track"><div class="fill gmi" style="width:100.00%" title="GMI ultrafast: 1086.4 tok/s after the first token (ultrafast)"></div></div><div class="v">1086.4</div></div>
-<div class="row"><div class="rk">2</div><div class="lg"><img src="logos/modal.svg" alt="Modal fast logo"></div><div class="nm">Modal fast</div><div class="track"><div class="fill oth" style="width:87.18%" title="OpenRouter: Modal (fast): 947.1 tok/s after the first token (fast)"></div></div><div class="v">947.1</div></div>
-<div class="row"><div class="rk">3</div><div class="lg"><img src="logos/morph.svg" alt="Morph fast logo"></div><div class="nm">Morph fast</div><div class="track"><div class="fill oth" style="width:75.32%" title="OpenRouter: Morph (fast): 818.3 tok/s after the first token (fast)"></div></div><div class="v">818.3</div></div>
-<div class="row"><div class="rk">4</div><div class="lg"><img src="logos/together.png" alt="Together fast logo"></div><div class="nm">Together fast</div><div class="track"><div class="fill oth" style="width:63.62%" title="OpenRouter: Together (fast): 691.2 tok/s after the first token (fast)"></div></div><div class="v">691.2</div></div>
-<div class="row"><div class="rk">5</div><div class="lg"><img src="logos/crusoe.png" alt="Crusoe fast logo"></div><div class="nm">Crusoe fast</div><div class="track"><div class="fill oth" style="width:61.96%" title="OpenRouter: Crusoe (fast): 673.1 tok/s after the first token (fast)"></div></div><div class="v">673.1</div></div>
-<div class="row"><div class="rk">6</div><div class="lg"><img src="logos/particle.png" alt="Particle AI fast logo"></div><div class="nm">Particle AI fast</div><div class="track"><div class="fill oth" style="width:50.75%" title="OpenRouter: Particle AI (fast): 551.3 tok/s after the first token (fast)"></div></div><div class="v">551.3</div></div>
-<div class="row"><div class="rk">7</div><div class="lg"><img src="logos/mistral.png" alt="Mistral logo"></div><div class="nm">Mistral</div><div class="track"><div class="fill oth" style="width:30.30%" title="OpenRouter: Mistral: 329.2 tok/s after the first token (normal)"></div></div><div class="v">329.2</div></div>
-<div class="row"><div class="rk">8</div><div class="lg"><img src="logos/mistral.png" alt="Mistral direct logo"></div><div class="nm">Mistral direct</div><div class="track"><div class="fill oth" style="width:28.75%" title="Mistral (direct): 312.3 tok/s after the first token (normal)"></div></div><div class="v">312.3</div></div>
-<div class="row"><div class="rk">9</div><div class="lg"><img src="logos/relace.svg" alt="Relace logo"></div><div class="nm">Relace</div><div class="track"><div class="fill oth" style="width:26.71%" title="OpenRouter: Relace: 290.2 tok/s after the first token (normal)"></div></div><div class="v">290.2</div></div>
-<div class="row"><div class="rk">10</div><div class="lg"><img src="logos/together.png" alt="Together logo"></div><div class="nm">Together</div><div class="track"><div class="fill oth" style="width:23.87%" title="OpenRouter: Together: 259.3 tok/s after the first token (normal)"></div></div><div class="v">259.3</div></div>
-<div class="row"><div class="rk">11</div><div class="lg"><img src="logos/fireworks.png" alt="Fireworks logo"></div><div class="nm">Fireworks</div><div class="track"><div class="fill oth" style="width:20.01%" title="OpenRouter: Fireworks: 217.4 tok/s after the first token (normal)"></div></div><div class="v">217.4</div></div>
-<div class="row"><div class="rk">12</div><div class="lg"><img src="logos/gmi-icon.png" alt="GMI normal logo"></div><div class="nm">GMI normal</div><div class="track"><div class="fill oth" style="width:19.16%" title="GMI normal: 208.1 tok/s after the first token (normal)"></div></div><div class="v">208.1</div></div>
-<div class="row"><div class="rk">13</div><div class="lg"><img src="logos/river.png" alt="River logo"></div><div class="nm">River</div><div class="track"><div class="fill oth" style="width:18.90%" title="OpenRouter: River: 205.3 tok/s after the first token (normal)"></div></div><div class="v">205.3</div></div>
-<div class="row"><div class="rk">14</div><div class="lg"><img src="logos/modal.svg" alt="Modal logo"></div><div class="nm">Modal</div><div class="track"><div class="fill oth" style="width:16.38%" title="OpenRouter: Modal: 177.9 tok/s after the first token (normal)"></div></div><div class="v">177.9</div></div>
-<div class="row"><div class="rk">15</div><div class="lg"><img src="logos/deepinfra.png" alt="DeepInfra logo"></div><div class="nm">DeepInfra</div><div class="track"><div class="fill oth" style="width:14.83%" title="OpenRouter: DeepInfra: 161.1 tok/s after the first token (normal)"></div></div><div class="v">161.1</div></div>
-<div class="row"><div class="rk">16</div><div class="lg"><img src="logos/modelrun.svg" alt="ModelRun logo"></div><div class="nm">ModelRun</div><div class="track"><div class="fill oth" style="width:14.80%" title="OpenRouter: ModelRun: 160.8 tok/s after the first token (normal)"></div></div><div class="v">160.8</div></div>
-<div class="row"><div class="rk">17</div><div class="lg"><img src="logos/wafer.png" alt="Wafer logo"></div><div class="nm">Wafer</div><div class="track"><div class="fill oth" style="width:12.88%" title="OpenRouter: Wafer: 139.9 tok/s after the first token (normal)"></div></div><div class="v">139.9</div></div>
-<div class="row"><div class="rk">18</div><div class="lg"><img src="logos/cohere.png" alt="Cohere logo"></div><div class="nm">Cohere</div><div class="track"><div class="fill oth" style="width:11.25%" title="OpenRouter: Cohere: 122.2 tok/s after the first token (normal)"></div></div><div class="v">122.2</div></div>
+    <div class="rows" role="img" aria-label="Bar chart: after-first-token tok/s, scale 0 to 1,100, 18 routes, GMI ultrafast in pink">
+<div class="row"><div class="rk">1</div><div class="lg"><img src="logos/gmi-icon.png" alt=""></div><div class="nm pk">GMI ultrafast</div><div class="track"><div class="fill gmi" style="width:98.76%" title="GMI ultrafast: 1086.4 tok/s after the first token (ultrafast)"></div></div><div class="v">1086.4</div></div>
+<div class="row"><div class="rk">2</div><div class="lg"><img src="logos/modal.svg" alt=""></div><div class="nm">Modal fast</div><div class="track"><div class="fill oth" style="width:86.10%" title="OpenRouter: Modal (fast): 947.1 tok/s after the first token (fast)"></div></div><div class="v">947.1</div></div>
+<div class="row"><div class="rk">3</div><div class="lg"><img src="logos/morph.svg" alt=""></div><div class="nm">Morph fast</div><div class="track"><div class="fill oth" style="width:74.39%" title="OpenRouter: Morph (fast): 818.3 tok/s after the first token (fast)"></div></div><div class="v">818.3</div></div>
+<div class="row"><div class="rk">4</div><div class="lg"><img src="logos/together.png" alt="" class="ink"></div><div class="nm">Together fast</div><div class="track"><div class="fill oth" style="width:62.84%" title="OpenRouter: Together (fast): 691.2 tok/s after the first token (fast)"></div></div><div class="v">691.2</div></div>
+<div class="row"><div class="rk">5</div><div class="lg"><img src="logos/crusoe.png" alt=""></div><div class="nm">Crusoe fast</div><div class="track"><div class="fill oth" style="width:61.19%" title="OpenRouter: Crusoe (fast): 673.1 tok/s after the first token (fast)"></div></div><div class="v">673.1</div></div>
+<div class="row"><div class="rk">6</div><div class="lg"><img src="logos/particle.png" alt=""></div><div class="nm">Particle AI fast</div><div class="track"><div class="fill oth" style="width:50.12%" title="OpenRouter: Particle AI (fast): 551.3 tok/s after the first token (fast)"></div></div><div class="v">551.3</div></div>
+<div class="row"><div class="rk">7</div><div class="lg"><img src="logos/mistral.png" alt=""></div><div class="nm">Mistral</div><div class="track"><div class="fill oth" style="width:29.93%" title="OpenRouter: Mistral: 329.2 tok/s after the first token (normal)"></div></div><div class="v">329.2</div></div>
+<div class="row"><div class="rk">8</div><div class="lg"><img src="logos/mistral.png" alt=""></div><div class="nm">Mistral direct</div><div class="track"><div class="fill oth" style="width:28.39%" title="Mistral (direct): 312.3 tok/s after the first token (normal)"></div></div><div class="v">312.3</div></div>
+<div class="row"><div class="rk">9</div><div class="lg"><img src="logos/relace.svg" alt="" class="ink-w"></div><div class="nm">Relace</div><div class="track"><div class="fill oth" style="width:26.38%" title="OpenRouter: Relace: 290.2 tok/s after the first token (normal)"></div></div><div class="v">290.2</div></div>
+<div class="row"><div class="rk">10</div><div class="lg"><img src="logos/together.png" alt="" class="ink"></div><div class="nm">Together</div><div class="track"><div class="fill oth" style="width:23.57%" title="OpenRouter: Together: 259.3 tok/s after the first token (normal)"></div></div><div class="v">259.3</div></div>
+<div class="row"><div class="rk">11</div><div class="lg"><img src="logos/fireworks.png" alt="" class="ink"></div><div class="nm">Fireworks</div><div class="track"><div class="fill oth" style="width:19.76%" title="OpenRouter: Fireworks: 217.4 tok/s after the first token (normal)"></div></div><div class="v">217.4</div></div>
+<div class="row"><div class="rk">12</div><div class="lg"><img src="logos/gmi-icon.png" alt=""></div><div class="nm">GMI normal</div><div class="track"><div class="fill oth" style="width:18.92%" title="GMI normal: 208.1 tok/s after the first token (normal)"></div></div><div class="v">208.1</div></div>
+<div class="row"><div class="rk">13</div><div class="lg"><img src="logos/river.png" alt=""></div><div class="nm">River</div><div class="track"><div class="fill oth" style="width:18.66%" title="OpenRouter: River: 205.3 tok/s after the first token (normal)"></div></div><div class="v">205.3</div></div>
+<div class="row"><div class="rk">14</div><div class="lg"><img src="logos/modal.svg" alt=""></div><div class="nm">Modal</div><div class="track"><div class="fill oth" style="width:16.17%" title="OpenRouter: Modal: 177.9 tok/s after the first token (normal)"></div></div><div class="v">177.9</div></div>
+<div class="row"><div class="rk">15</div><div class="lg"><img src="logos/deepinfra.png" alt="" class="ink"></div><div class="nm">DeepInfra</div><div class="track"><div class="fill oth" style="width:14.65%" title="OpenRouter: DeepInfra: 161.1 tok/s after the first token (normal)"></div></div><div class="v">161.1</div></div>
+<div class="row"><div class="rk">16</div><div class="lg"><img src="logos/modelrun.svg" alt=""></div><div class="nm">ModelRun</div><div class="track"><div class="fill oth" style="width:14.62%" title="OpenRouter: ModelRun: 160.8 tok/s after the first token (normal)"></div></div><div class="v">160.8</div></div>
+<div class="row"><div class="rk">17</div><div class="lg"><img src="logos/wafer.png" alt="" class="ink"></div><div class="nm">Wafer</div><div class="track"><div class="fill oth" style="width:12.72%" title="OpenRouter: Wafer: 139.9 tok/s after the first token (normal)"></div></div><div class="v">139.9</div></div>
+<div class="row"><div class="rk">18</div><div class="lg"><img src="logos/cohere.png" alt=""></div><div class="nm">Cohere</div><div class="track"><div class="fill oth" style="width:11.11%" title="OpenRouter: Cohere: 122.2 tok/s after the first token (normal)"></div></div><div class="v">122.2</div></div>
+      <div class="axrow"><div class="rk sp"></div><div class="lg sp"></div><div class="nm sp"></div><div class="axis"><i class="tk" style="left:0.0000%"></i><i class="tk" style="left:9.0909%"></i><i class="tk" style="left:18.1818%"></i><i class="tk" style="left:27.2727%"></i><i class="tk" style="left:36.3636%"></i><i class="tk" style="left:45.4545%"></i><i class="tk" style="left:54.5455%"></i><i class="tk" style="left:63.6364%"></i><i class="tk" style="left:72.7273%"></i><i class="tk" style="left:81.8182%"></i><i class="tk" style="left:90.9091%"></i><i class="tk" style="left:100.0000%"></i><span class="tl" style="left:0.0000%">0</span><span class="tl alt" style="left:9.0909%">100</span><span class="tl" style="left:18.1818%">200</span><span class="tl alt" style="left:27.2727%">300</span><span class="tl" style="left:36.3636%">400</span><span class="tl alt" style="left:45.4545%">500</span><span class="tl" style="left:54.5455%">600</span><span class="tl alt" style="left:63.6364%">700</span><span class="tl" style="left:72.7273%">800</span><span class="tl alt" style="left:81.8182%">900</span><span class="tl pn" style="left:90.9091%">1,000</span><span class="tl er" style="left:100.0000%">1,100</span></div><div class="v sp"></div></div>
     </div>
-    <div class="pfoot">measured after the first token, not end to end</div>
   </div>
 <div class="tablecard"><table><caption>Tok/s after the first token, DeepSeek V4.1 Flash, 10 Dec 2026</caption><thead><tr><th>#</th><th>Provider / route</th><th>Mode</th><th class="n">Escapement</th><th class="n">Median-gap</th><th class="n">Avg of medians</th><th class="n">Runs (e/g)</th></tr></thead><tbody>
 <tr class="top"><td>1</td><td><span class="pk">GMI ultrafast</span></td><td><span class="badge u">ultrafast</span></td><td class="n">725.0</td><td class="n">1447.8</td><td class="n">1086.4</td><td class="n">5 / 5</td></tr>
@@ -303,42 +347,98 @@ footer { margin-top: 76px; padding-top: 20px; border-top: 1px solid #222; font-s
 <tr><td>17</td><td>OpenRouter: Wafer</td><td><span class="badge">normal</span></td><td class="n">129.7</td><td class="n">150.1</td><td class="n">139.9</td><td class="n">4 / 4</td></tr>
 <tr><td>18</td><td>OpenRouter: Cohere</td><td><span class="badge">normal</span></td><td class="n">76.2</td><td class="n">168.2</td><td class="n">122.2</td><td class="n">4 / 4</td></tr>
 </tbody></table></div>
-  <p class="footnote">&dagger; See note on the Modal standard route under Ranking 1.</p>
+  <p class="footnote">&dagger; See the Modal note under Ranking 1.</p>
 </section>
 
 <section id="head-to-head">
   <p class="tag">05 &middot; head to head</p>
   <h2>Head to head: the two measures on the leading routes</h2>
-  <p class="lede">The six fastest routes end-to-end are also the six fastest after the first token, in Ranking 1 order. Solid bar: end-to-end tok/s, what you actually wait. Faded bar: tok/s after the first token, steady-state generation once tokens flow. Both bars share a 0 to 1,200 tok/s scale with a faint gridline every 100 tok/s, which makes GMI ultrafast's burst caveat visible: a short solid bar under a long faded one.</p>
+  <p class="lede">The same six routes top both measures, in Ranking 1 order. Solid bar: end-to-end tok/s, the time you wait. Tint bar: after the first token, generation speed once tokens flow.</p>
 
-  <div class="panel">
+  <div class="panel" style="--step:16.6667%">
     <div class="ptitle">leading routes &middot; end-to-end vs after the first token</div>
-    <div class="pnote">scale: 0 to 1,200 tok/s &middot; faint gridline every 100 tok/s &middot; values in tok/s</div>
+    <div class="pnote">scale 0 to 1,200 tok/s &middot; gridline every 200 &middot; values in tok/s</div>
     <div class="legend">
-      <span class="item"><span class="sw" style="background:#3a3a3a;border:1px solid #5a5a5a"></span>end-to-end (solid)</span>
-      <span class="item"><span class="sw" style="background:#3a3a3a;border:1px solid #5a5a5a;opacity:.38"></span>after the first token (faded)</span>
-      <span class="item"><span class="sw" style="background:#ff4f8d"></span>GMI ultrafast</span>
+      <span class="item"><span class="sw" style="background:#9aa0aa;border:1px solid #868c96"></span>end-to-end (solid)</span>
+      <span class="item"><span class="sw" style="background:#ececf1;border:1px solid #a1a1aa"></span>after the first token (tint)</span>
+      <span class="item"><span class="sw" style="background:#db2777"></span>GMI ultrafast</span>
     </div>
-    <div class="hrows" role="img" aria-label="Leading routes: solid bars for end-to-end median tok/s and faded bars for median tok/s after the first token, on a shared 0 to 1,200 tok/s scale, GMI ultrafast in pink">
-<div class="hrow"><div class="rk">1</div><div class="lg"><img src="logos/together.png" alt="Together fast logo"></div><div class="nm">Together fast</div><div class="htracks"><div class="tline"><div class="track"><div class="fill oth" style="width:34.76%" title="OpenRouter: Together (fast): end-to-end 417.1 tok/s"></div></div><div class="v">417.1</div></div><div class="tline"><div class="track"><div class="fill oth fade" style="width:57.60%" title="OpenRouter: Together (fast): after the first token 691.2 tok/s"></div></div><div class="v dim">691.2</div></div></div></div>
-<div class="hrow"><div class="rk">2</div><div class="lg"><img src="logos/morph.svg" alt="Morph fast logo"></div><div class="nm">Morph fast</div><div class="htracks"><div class="tline"><div class="track"><div class="fill oth" style="width:33.58%" title="OpenRouter: Morph (fast): end-to-end 403.0 tok/s"></div></div><div class="v">403.0</div></div><div class="tline"><div class="track"><div class="fill oth fade" style="width:68.19%" title="OpenRouter: Morph (fast): after the first token 818.3 tok/s"></div></div><div class="v dim">818.3</div></div></div></div>
-<div class="hrow"><div class="rk">3</div><div class="lg"><img src="logos/modal.svg" alt="Modal fast logo"></div><div class="nm">Modal fast</div><div class="htracks"><div class="tline"><div class="track"><div class="fill oth" style="width:33.23%" title="OpenRouter: Modal (fast): end-to-end 398.7 tok/s"></div></div><div class="v">398.7</div></div><div class="tline"><div class="track"><div class="fill oth fade" style="width:78.92%" title="OpenRouter: Modal (fast): after the first token 947.1 tok/s"></div></div><div class="v dim">947.1</div></div></div></div>
-<div class="hrow"><div class="rk">4</div><div class="lg"><img src="logos/particle.png" alt="Particle AI fast logo"></div><div class="nm">Particle AI fast</div><div class="htracks"><div class="tline"><div class="track"><div class="fill oth" style="width:25.82%" title="OpenRouter: Particle AI (fast): end-to-end 309.9 tok/s"></div></div><div class="v">309.9</div></div><div class="tline"><div class="track"><div class="fill oth fade" style="width:45.94%" title="OpenRouter: Particle AI (fast): after the first token 551.3 tok/s"></div></div><div class="v dim">551.3</div></div></div></div>
-<div class="hrow"><div class="rk">5</div><div class="lg"><img src="logos/gmi-icon.png" alt="GMI ultrafast logo"></div><div class="nm pk">GMI ultrafast</div><div class="htracks"><div class="tline"><div class="track"><div class="fill gmi" style="width:23.99%" title="GMI ultrafast: end-to-end 287.9 tok/s"></div></div><div class="v">287.9</div></div><div class="tline"><div class="track"><div class="fill gmi fade" style="width:90.53%" title="GMI ultrafast: after the first token 1086.4 tok/s"></div></div><div class="v dim">1086.4</div></div></div></div>
-<div class="hrow"><div class="rk">6</div><div class="lg"><img src="logos/crusoe.png" alt="Crusoe fast logo"></div><div class="nm">Crusoe fast</div><div class="htracks"><div class="tline"><div class="track"><div class="fill oth" style="width:19.93%" title="OpenRouter: Crusoe (fast): end-to-end 239.2 tok/s"></div></div><div class="v">239.2</div></div><div class="tline"><div class="track"><div class="fill oth fade" style="width:56.09%" title="OpenRouter: Crusoe (fast): after the first token 673.1 tok/s"></div></div><div class="v dim">673.1</div></div></div></div>
+    <div class="hrows" role="img" aria-label="Two-bar chart: end-to-end vs after-first-token tok/s, scale 0 to 1,200, top 6, GMI in pink">
+<div class="hrow"><div class="rk">1</div><div class="lg"><img src="logos/together.png" alt="" class="ink"></div><div class="nm">Together fast</div><div class="htracks"><div class="tline"><div class="track"><div class="fill oth" style="width:34.76%" title="OpenRouter: Together (fast): end-to-end 417.1 tok/s"></div></div><div class="v">417.1</div></div><div class="tline"><div class="track"><div class="fill oth tint" style="width:57.60%" title="OpenRouter: Together (fast): after the first token 691.2 tok/s"></div></div><div class="v dim">691.2</div></div></div></div>
+<div class="hrow"><div class="rk">2</div><div class="lg"><img src="logos/morph.svg" alt=""></div><div class="nm">Morph fast</div><div class="htracks"><div class="tline"><div class="track"><div class="fill oth" style="width:33.58%" title="OpenRouter: Morph (fast): end-to-end 403.0 tok/s"></div></div><div class="v">403.0</div></div><div class="tline"><div class="track"><div class="fill oth tint" style="width:68.19%" title="OpenRouter: Morph (fast): after the first token 818.3 tok/s"></div></div><div class="v dim">818.3</div></div></div></div>
+<div class="hrow"><div class="rk">3</div><div class="lg"><img src="logos/modal.svg" alt=""></div><div class="nm">Modal fast</div><div class="htracks"><div class="tline"><div class="track"><div class="fill oth" style="width:33.23%" title="OpenRouter: Modal (fast): end-to-end 398.7 tok/s"></div></div><div class="v">398.7</div></div><div class="tline"><div class="track"><div class="fill oth tint" style="width:78.92%" title="OpenRouter: Modal (fast): after the first token 947.1 tok/s"></div></div><div class="v dim">947.1</div></div></div></div>
+<div class="hrow"><div class="rk">4</div><div class="lg"><img src="logos/particle.png" alt=""></div><div class="nm">Particle AI fast</div><div class="htracks"><div class="tline"><div class="track"><div class="fill oth" style="width:25.82%" title="OpenRouter: Particle AI (fast): end-to-end 309.9 tok/s"></div></div><div class="v">309.9</div></div><div class="tline"><div class="track"><div class="fill oth tint" style="width:45.94%" title="OpenRouter: Particle AI (fast): after the first token 551.3 tok/s"></div></div><div class="v dim">551.3</div></div></div></div>
+<div class="hrow"><div class="rk">5</div><div class="lg"><img src="logos/gmi-icon.png" alt=""></div><div class="nm pk">GMI ultrafast</div><div class="htracks"><div class="tline"><div class="track"><div class="fill gmi" style="width:23.99%" title="GMI ultrafast: end-to-end 287.9 tok/s"></div></div><div class="v">287.9</div></div><div class="tline"><div class="track"><div class="fill gmi tint" style="width:90.53%" title="GMI ultrafast: after the first token 1086.4 tok/s"></div></div><div class="v dim">1086.4</div></div></div></div>
+<div class="hrow"><div class="rk">6</div><div class="lg"><img src="logos/crusoe.png" alt=""></div><div class="nm">Crusoe fast</div><div class="htracks"><div class="tline"><div class="track"><div class="fill oth" style="width:19.93%" title="OpenRouter: Crusoe (fast): end-to-end 239.2 tok/s"></div></div><div class="v">239.2</div></div><div class="tline"><div class="track"><div class="fill oth tint" style="width:56.09%" title="OpenRouter: Crusoe (fast): after the first token 673.1 tok/s"></div></div><div class="v dim">673.1</div></div></div></div>
+      <div class="axrow"><div class="rk sp"></div><div class="lg sp"></div><div class="nm sp"></div><div class="axwrap"><div class="axis"><i class="tk" style="left:0.0000%"></i><i class="tk" style="left:16.6667%"></i><i class="tk" style="left:33.3333%"></i><i class="tk" style="left:50.0000%"></i><i class="tk" style="left:66.6667%"></i><i class="tk" style="left:83.3333%"></i><i class="tk" style="left:100.0000%"></i><span class="tl" style="left:0.0000%">0</span><span class="tl alt" style="left:16.6667%">200</span><span class="tl" style="left:33.3333%">400</span><span class="tl alt" style="left:50.0000%">600</span><span class="tl" style="left:66.6667%">800</span><span class="tl alt pn" style="left:83.3333%">1,000</span><span class="tl er" style="left:100.0000%">1,200</span></div></div><div class="v sp"></div></div>
     </div>
   </div>
   <div class="callout">
-    <strong>Important caveat:</strong> <strong>tok/s after the first token overstates delivery when a provider buffers and then sends the answer in a burst.</strong>
+    <strong>Caveat:</strong> tok/s after the first token is too high when a provider buffers the answer and sends it in one burst.
     GMI ultrafast did that on the explanation prompt: four of five runs waited ~5.3&ndash;5.5&nbsp;s for the first token, then delivered nearly the whole ~200-token answer within ~0.3&nbsp;s.
-    Read both rankings.
+  </div>
+
+  <div class="panel" style="--step:16.6667%">
+    <div class="ptitle">end-to-end tok/s per prompt &middot; top 6</div>
+    <div class="pnote">the two medians behind each Ranking 1 average &middot; scale 0 to 600 tok/s, gridline every 100</div>
+    <div class="legend">
+      <span class="item"><span class="sw" style="background:#9aa0aa;border:1px solid #868c96"></span>escapement</span>
+      <span class="item"><span class="sw" style="background:#ececf1;border:1px solid #a1a1aa"></span>median-gap</span>
+      <span class="item"><span class="sw" style="background:#db2777"></span>GMI ultrafast</span>
+    </div>
+    <div class="hrows" role="img" aria-label="Two-bar chart: end-to-end tok/s per prompt, scale 0 to 600, top 6, GMI in pink">
+<div class="hrow"><div class="rk">1</div><div class="lg"><img src="logos/together.png" alt="" class="ink"></div><div class="nm">Together fast</div><div class="htracks"><div class="tline"><div class="track"><div class="fill oth" style="width:47.67%" title="OpenRouter: Together (fast): escapement 286.0 tok/s"></div></div><div class="v">286.0</div></div><div class="tline"><div class="track"><div class="fill oth tint" style="width:91.37%" title="OpenRouter: Together (fast): median-gap 548.2 tok/s"></div></div><div class="v dim">548.2</div></div></div></div>
+<div class="hrow"><div class="rk">2</div><div class="lg"><img src="logos/morph.svg" alt=""></div><div class="nm">Morph fast</div><div class="htracks"><div class="tline"><div class="track"><div class="fill oth" style="width:43.58%" title="OpenRouter: Morph (fast): escapement 261.5 tok/s"></div></div><div class="v">261.5</div></div><div class="tline"><div class="track"><div class="fill oth tint" style="width:90.75%" title="OpenRouter: Morph (fast): median-gap 544.5 tok/s"></div></div><div class="v dim">544.5</div></div></div></div>
+<div class="hrow"><div class="rk">3</div><div class="lg"><img src="logos/modal.svg" alt=""></div><div class="nm">Modal fast</div><div class="htracks"><div class="tline"><div class="track"><div class="fill oth" style="width:57.27%" title="OpenRouter: Modal (fast): escapement 343.6 tok/s"></div></div><div class="v">343.6</div></div><div class="tline"><div class="track"><div class="fill oth tint" style="width:75.65%" title="OpenRouter: Modal (fast): median-gap 453.9 tok/s"></div></div><div class="v dim">453.9</div></div></div></div>
+<div class="hrow"><div class="rk">4</div><div class="lg"><img src="logos/particle.png" alt=""></div><div class="nm">Particle AI fast</div><div class="htracks"><div class="tline"><div class="track"><div class="fill oth" style="width:35.97%" title="OpenRouter: Particle AI (fast): escapement 215.8 tok/s"></div></div><div class="v">215.8</div></div><div class="tline"><div class="track"><div class="fill oth tint" style="width:67.32%" title="OpenRouter: Particle AI (fast): median-gap 403.9 tok/s"></div></div><div class="v dim">403.9</div></div></div></div>
+<div class="hrow"><div class="rk">5</div><div class="lg"><img src="logos/gmi-icon.png" alt=""></div><div class="nm pk">GMI ultrafast</div><div class="htracks"><div class="tline"><div class="track"><div class="fill gmi" style="width:5.87%" title="GMI ultrafast: escapement 35.2 tok/s"></div></div><div class="v">35.2</div></div><div class="tline"><div class="track"><div class="fill gmi tint" style="width:90.12%" title="GMI ultrafast: median-gap 540.7 tok/s"></div></div><div class="v dim">540.7</div></div></div></div>
+<div class="hrow"><div class="rk">6</div><div class="lg"><img src="logos/crusoe.png" alt=""></div><div class="nm">Crusoe fast</div><div class="htracks"><div class="tline"><div class="track"><div class="fill oth" style="width:35.55%" title="OpenRouter: Crusoe (fast): escapement 213.3 tok/s"></div></div><div class="v">213.3</div></div><div class="tline"><div class="track"><div class="fill oth tint" style="width:44.20%" title="OpenRouter: Crusoe (fast): median-gap 265.2 tok/s"></div></div><div class="v dim">265.2</div></div></div></div>
+      <div class="axrow"><div class="rk sp"></div><div class="lg sp"></div><div class="nm sp"></div><div class="axwrap"><div class="axis"><i class="tk" style="left:0.0000%"></i><i class="tk" style="left:16.6667%"></i><i class="tk" style="left:33.3333%"></i><i class="tk" style="left:50.0000%"></i><i class="tk" style="left:66.6667%"></i><i class="tk" style="left:83.3333%"></i><i class="tk" style="left:100.0000%"></i><span class="tl" style="left:0.0000%">0</span><span class="tl alt" style="left:16.6667%">100</span><span class="tl" style="left:33.3333%">200</span><span class="tl alt" style="left:50.0000%">300</span><span class="tl" style="left:66.6667%">400</span><span class="tl alt pn" style="left:83.3333%">500</span><span class="tl er" style="left:100.0000%">600</span></div></div><div class="v sp"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="ttft">
+  <p class="tag">06 &middot; time to first token</p>
+  <h2>Time to first token</h2>
+  <p class="lede">Median TTFT per prompt, every route in Ranking 1 order.</p>
+
+  <div class="panel" style="--step:16.6667%">
+    <div class="ptitle">median time to first token</div>
+    <div class="pnote">seconds &middot; lower is better &middot; scale 0 to 6 s, gridline every 1 s</div>
+    <div class="legend">
+      <span class="item"><span class="seed"></span>escapement</span>
+      <span class="item"><span class="seed dia"></span>median-gap</span>
+      <span class="item"><span class="seed pk"></span>GMI ultrafast</span>
+    </div>
+    <div class="hrows" role="img" aria-label="Dot chart: time to first token, scale 0 to 6 seconds, 18 routes, GMI ultrafast in pink">
+<div class="hrow"><div class="rk">1</div><div class="lg"><img src="logos/together.png" alt="" class="ink"></div><div class="nm">Together fast</div><div class="htracks"><div class="tline"><div class="track"><i class="stick" style="width:3.88%"></i><i class="dot" style="left:3.88%" title="escapement: median TTFT 0.233 s"></i></div><div class="v sm">0.233</div></div><div class="tline"><div class="track"><i class="stick" style="width:3.53%"></i><i class="dot dia" style="left:3.53%" title="median-gap: median TTFT 0.212 s"></i></div><div class="v sm dim">0.212</div></div></div></div>
+<div class="hrow"><div class="rk">2</div><div class="lg"><img src="logos/morph.svg" alt=""></div><div class="nm">Morph fast</div><div class="htracks"><div class="tline"><div class="track"><i class="stick" style="width:5.23%"></i><i class="dot" style="left:5.23%" title="escapement: median TTFT 0.314 s"></i></div><div class="v sm">0.314</div></div><div class="tline"><div class="track"><i class="stick" style="width:3.92%"></i><i class="dot dia" style="left:3.92%" title="median-gap: median TTFT 0.235 s"></i></div><div class="v sm dim">0.235</div></div></div></div>
+<div class="hrow"><div class="rk">3</div><div class="lg"><img src="logos/modal.svg" alt=""></div><div class="nm">Modal fast</div><div class="htracks"><div class="tline"><div class="track"><i class="stick" style="width:4.52%"></i><i class="dot" style="left:4.52%" title="escapement: median TTFT 0.271 s"></i></div><div class="v sm">0.271</div></div><div class="tline"><div class="track"><i class="stick" style="width:4.52%"></i><i class="dot dia" style="left:4.52%" title="median-gap: median TTFT 0.271 s"></i></div><div class="v sm dim">0.271</div></div></div></div>
+<div class="hrow"><div class="rk">4</div><div class="lg"><img src="logos/particle.png" alt=""></div><div class="nm">Particle AI fast</div><div class="htracks"><div class="tline"><div class="track"><i class="stick" style="width:5.32%"></i><i class="dot" style="left:5.32%" title="escapement: median TTFT 0.319 s"></i></div><div class="v sm">0.319</div></div><div class="tline"><div class="track"><i class="stick" style="width:4.20%"></i><i class="dot dia" style="left:4.20%" title="median-gap: median TTFT 0.252 s"></i></div><div class="v sm dim">0.252</div></div></div></div>
+<div class="hrow"><div class="rk">5</div><div class="lg"><img src="logos/gmi-icon.png" alt=""></div><div class="nm pk">GMI ultrafast</div><div class="htracks"><div class="tline"><div class="track"><i class="stick gmi" style="width:89.17%"></i><i class="dot gmi" style="left:89.17%" title="escapement: median TTFT 5.350 s"></i></div><div class="v sm">5.350</div></div><div class="tline"><div class="track"><i class="stick gmi" style="width:4.58%"></i><i class="dot dia gmi" style="left:4.58%" title="median-gap: median TTFT 0.275 s"></i></div><div class="v sm dim">0.275</div></div></div></div>
+<div class="hrow"><div class="rk">6</div><div class="lg"><img src="logos/crusoe.png" alt=""></div><div class="nm">Crusoe fast</div><div class="htracks"><div class="tline"><div class="track"><i class="stick" style="width:8.75%"></i><i class="dot" style="left:8.75%" title="escapement: median TTFT 0.525 s"></i></div><div class="v sm">0.525</div></div><div class="tline"><div class="track"><i class="stick" style="width:11.02%"></i><i class="dot dia" style="left:11.02%" title="median-gap: median TTFT 0.661 s"></i></div><div class="v sm dim">0.661</div></div></div></div>
+<div class="hrow"><div class="rk">7</div><div class="lg"><img src="logos/mistral.png" alt=""></div><div class="nm">Mistral</div><div class="htracks"><div class="tline"><div class="track"><i class="stick" style="width:7.42%"></i><i class="dot" style="left:7.42%" title="escapement: median TTFT 0.445 s"></i></div><div class="v sm">0.445</div></div><div class="tline"><div class="track"><i class="stick" style="width:8.05%"></i><i class="dot dia" style="left:8.05%" title="median-gap: median TTFT 0.483 s"></i></div><div class="v sm dim">0.483</div></div></div></div>
+<div class="hrow"><div class="rk">8</div><div class="lg"><img src="logos/mistral.png" alt=""></div><div class="nm">Mistral direct</div><div class="htracks"><div class="tline"><div class="track"><i class="stick" style="width:5.47%"></i><i class="dot" style="left:5.47%" title="escapement: median TTFT 0.328 s"></i></div><div class="v sm">0.328</div></div><div class="tline"><div class="track"><i class="stick" style="width:8.18%"></i><i class="dot dia" style="left:8.18%" title="median-gap: median TTFT 0.491 s"></i></div><div class="v sm dim">0.491</div></div></div></div>
+<div class="hrow"><div class="rk">9</div><div class="lg"><img src="logos/together.png" alt="" class="ink"></div><div class="nm">Together</div><div class="htracks"><div class="tline"><div class="track"><i class="stick" style="width:8.37%"></i><i class="dot" style="left:8.37%" title="escapement: median TTFT 0.502 s"></i></div><div class="v sm">0.502</div></div><div class="tline"><div class="track"><i class="stick" style="width:7.57%"></i><i class="dot dia" style="left:7.57%" title="median-gap: median TTFT 0.454 s"></i></div><div class="v sm dim">0.454</div></div></div></div>
+<div class="hrow"><div class="rk">10</div><div class="lg"><img src="logos/fireworks.png" alt="" class="ink"></div><div class="nm">Fireworks</div><div class="htracks"><div class="tline"><div class="track"><i class="stick" style="width:9.62%"></i><i class="dot" style="left:9.62%" title="escapement: median TTFT 0.577 s"></i></div><div class="v sm">0.577</div></div><div class="tline"><div class="track"><i class="stick" style="width:8.50%"></i><i class="dot dia" style="left:8.50%" title="median-gap: median TTFT 0.510 s"></i></div><div class="v sm dim">0.510</div></div></div></div>
+<div class="hrow"><div class="rk">11</div><div class="lg"><img src="logos/relace.svg" alt="" class="ink-w"></div><div class="nm">Relace</div><div class="htracks"><div class="tline"><div class="track"><i class="stick" style="width:11.07%"></i><i class="dot" style="left:11.07%" title="escapement: median TTFT 0.664 s"></i></div><div class="v sm">0.664</div></div><div class="tline"><div class="track"><i class="stick" style="width:16.10%"></i><i class="dot dia" style="left:16.10%" title="median-gap: median TTFT 0.966 s"></i></div><div class="v sm dim">0.966</div></div></div></div>
+<div class="hrow"><div class="rk">12</div><div class="lg"><img src="logos/river.png" alt=""></div><div class="nm">River</div><div class="htracks"><div class="tline"><div class="track"><i class="stick" style="width:10.03%"></i><i class="dot" style="left:10.03%" title="escapement: median TTFT 0.602 s"></i></div><div class="v sm">0.602</div></div><div class="tline"><div class="track"><i class="stick" style="width:8.18%"></i><i class="dot dia" style="left:8.18%" title="median-gap: median TTFT 0.491 s"></i></div><div class="v sm dim">0.491</div></div></div></div>
+<div class="hrow"><div class="rk">13</div><div class="lg"><img src="logos/deepinfra.png" alt="" class="ink"></div><div class="nm">DeepInfra</div><div class="htracks"><div class="tline"><div class="track"><i class="stick" style="width:6.32%"></i><i class="dot" style="left:6.32%" title="escapement: median TTFT 0.379 s"></i></div><div class="v sm">0.379</div></div><div class="tline"><div class="track"><i class="stick" style="width:8.20%"></i><i class="dot dia" style="left:8.20%" title="median-gap: median TTFT 0.492 s"></i></div><div class="v sm dim">0.492</div></div></div></div>
+<div class="hrow"><div class="rk">14</div><div class="lg"><img src="logos/modal.svg" alt=""></div><div class="nm">Modal</div><div class="htracks"><div class="tline"><div class="track"><i class="stick" style="width:10.90%"></i><i class="dot" style="left:10.90%" title="escapement: median TTFT 0.654 s"></i></div><div class="v sm">0.654</div></div><div class="tline"><div class="track"><i class="stick" style="width:10.37%"></i><i class="dot dia" style="left:10.37%" title="median-gap: median TTFT 0.622 s"></i></div><div class="v sm dim">0.622</div></div></div></div>
+<div class="hrow"><div class="rk">15</div><div class="lg"><img src="logos/cohere.png" alt=""></div><div class="nm">Cohere</div><div class="htracks"><div class="tline"><div class="track"><i class="stick" style="width:4.93%"></i><i class="dot" style="left:4.93%" title="escapement: median TTFT 0.296 s"></i></div><div class="v sm">0.296</div></div><div class="tline"><div class="track"><i class="stick" style="width:4.85%"></i><i class="dot dia" style="left:4.85%" title="median-gap: median TTFT 0.291 s"></i></div><div class="v sm dim">0.291</div></div></div></div>
+<div class="hrow"><div class="rk">16</div><div class="lg"><img src="logos/wafer.png" alt="" class="ink"></div><div class="nm">Wafer</div><div class="htracks"><div class="tline"><div class="track"><i class="stick" style="width:8.77%"></i><i class="dot" style="left:8.77%" title="escapement: median TTFT 0.526 s"></i></div><div class="v sm">0.526</div></div><div class="tline"><div class="track"><i class="stick" style="width:9.07%"></i><i class="dot dia" style="left:9.07%" title="median-gap: median TTFT 0.544 s"></i></div><div class="v sm dim">0.544</div></div></div></div>
+<div class="hrow"><div class="rk">17</div><div class="lg"><img src="logos/modelrun.svg" alt=""></div><div class="nm">ModelRun</div><div class="htracks"><div class="tline"><div class="track"><i class="stick" style="width:14.27%"></i><i class="dot" style="left:14.27%" title="escapement: median TTFT 0.856 s"></i></div><div class="v sm">0.856</div></div><div class="tline"><div class="track"><i class="stick" style="width:15.00%"></i><i class="dot dia" style="left:15.00%" title="median-gap: median TTFT 0.900 s"></i></div><div class="v sm dim">0.900</div></div></div></div>
+<div class="hrow"><div class="rk">18</div><div class="lg"><img src="logos/gmi-icon.png" alt=""></div><div class="nm">GMI normal</div><div class="htracks"><div class="tline"><div class="track"><i class="stick" style="width:40.63%"></i><i class="dot" style="left:40.63%" title="escapement: median TTFT 2.438 s"></i></div><div class="v sm">2.438</div></div><div class="tline"><div class="track"><i class="stick" style="width:42.57%"></i><i class="dot dia" style="left:42.57%" title="median-gap: median TTFT 2.554 s"></i></div><div class="v sm dim">2.554</div></div></div></div>
+      <div class="axrow"><div class="rk sp"></div><div class="lg sp"></div><div class="nm sp"></div><div class="axwrap"><div class="axis"><i class="tk" style="left:0.0000%"></i><i class="tk" style="left:16.6667%"></i><i class="tk" style="left:33.3333%"></i><i class="tk" style="left:50.0000%"></i><i class="tk" style="left:66.6667%"></i><i class="tk" style="left:83.3333%"></i><i class="tk" style="left:100.0000%"></i><span class="tl" style="left:0.0000%">0</span><span class="tl alt" style="left:16.6667%">1</span><span class="tl" style="left:33.3333%">2</span><span class="tl alt" style="left:50.0000%">3</span><span class="tl" style="left:66.6667%">4</span><span class="tl alt pn" style="left:83.3333%">5</span><span class="tl er" style="left:100.0000%">6</span></div></div><div class="v sp"></div></div>
+    </div>
   </div>
 </section>
 
 <section id="details">
-  <p class="tag">06 &middot; detailed results</p>
+  <p class="tag">07 &middot; detailed results</p>
   <h2>Detailed results (both shared prompts)</h2>
-  <p class="lede">Medians over successful runs. TTFT in seconds; rates in tok/s. &ldquo;after 1st&rdquo; = after the first token; &ldquo;e2e&rdquo; = end-to-end.</p>
+  <p class="lede">Medians over successful runs. TTFT in seconds, rates in tok/s. after 1st = after the first token; e2e = end-to-end.</p>
 <div class="tablecard"><table><thead><tr><th rowspan="2">Provider / route</th><th rowspan="2">Mode</th><th rowspan="2" class="n">Runs (e/g)</th><th colspan="3">Escapement</th><th colspan="3">Median-gap</th></tr><tr><th class="n">TTFT</th><th class="n">after 1st</th><th class="n">e2e</th><th class="n">TTFT</th><th class="n">after 1st</th><th class="n">e2e</th></tr></thead><tbody>
 <tr><td><span class="pk">GMI ultrafast</span></td><td><span class="badge u">ultrafast</span></td><td class="n">5 / 5</td><td class="n">5.350</td><td class="n">725.0</td><td class="n">35.2</td><td class="n">0.275</td><td class="n">1447.8</td><td class="n">540.7</td></tr>
 <tr><td>GMI normal</td><td><span class="badge">normal</span></td><td class="n">5 / 5</td><td class="n">2.438</td><td class="n">133.8</td><td class="n">49.2</td><td class="n">2.554</td><td class="n">282.5</td><td class="n">74.7</td></tr>
@@ -361,59 +461,57 @@ footer { margin-top: 76px; padding-top: 20px; border-top: 1px solid #222; font-s
 <tr><td>OpenRouter: Modal</td><td><span class="badge">normal</span></td><td class="n">2 / 4 &dagger;</td><td class="n">0.654</td><td class="n">132.3</td><td class="n">92.1</td><td class="n">0.622</td><td class="n">223.6</td><td class="n">137.5</td></tr>
 </tbody></table></div>
   <p class="footnote">
-  * A <code>fast</code> GMI service tier was requested for these runs; the responses never echoed a service tier and latencies were indistinguishable from GMI normal (TTFT within ~0.02&ndash;0.06&nbsp;s), so it is reported under mode <code>normal</code> and excluded from the rankings as a duplicate.
+  * A <code>fast</code> GMI tier was requested; the responses never echoed a tier and latencies matched GMI normal (TTFT medians within 0.02&ndash;0.03&nbsp;s), so it is shown as normal and kept out of the rankings.
   &nbsp;&dagger; HTTP 429 on 2 of 4 explanation runs (see Ranking 1).
-  GMI ultrafast's TTFT was strongly prompt-dependent: ~0.24&ndash;0.28&nbsp;s on the code prompt but ~5.3&ndash;5.5&nbsp;s on four of five explanation runs.
+  GMI ultrafast's TTFT depended on the prompt: ~0.24&ndash;0.28&nbsp;s on the code prompt, ~5.3&ndash;5.5&nbsp;s on four of five explanation runs.
   </p>
 </section>
 
 <section id="novel">
-  <p class="tag">07 &middot; novel prompt test</p>
+  <p class="tag">08 &middot; novel prompt test</p>
   <h2>Extra test: &ldquo;Write a novel of 1000 words&rdquo; (GMI only)</h2>
   <p class="lede">
-  A third, much longer prompt was run on GMI only (normal vs ultrafast), 4 runs each, <code>max_tokens: 1800</code>, streamed, with reasoning left at the provider default (<strong>on</strong>, the shared prompts had it off). GMI normal spent 260&ndash;343 reasoning tokens per run; ultrafast spent 260 on every run. One normal run hit the 1800-token cap. Because settings differ, this test is not ranked against the tables above.
+  A third, longer prompt, GMI only (normal vs ultrafast), 4 runs each, <code>max_tokens: 1800</code>, streamed, reasoning at the provider default (<strong>on</strong>; off for the shared prompts). GMI normal spent 260&ndash;343 reasoning tokens per run, ultrafast 260 on every run; one normal run hit the 1800-token cap. Not ranked: settings differ.
   </p>
 <div class="tablecard"><table><thead><tr><th>Target</th><th class="n">n ok</th><th class="n">TTFT med (s)</th><th class="n">TTFT best (s)</th><th class="n">after-1st med</th><th class="n">after-1st best</th><th class="n">e2e med</th><th class="n">e2e best</th><th class="n">Content chunks med (range)</th></tr></thead><tbody>
 <tr><td>GMI normal</td><td class="n">4/4</td><td class="n">1.364</td><td class="n">1.265</td><td class="n">462.9</td><td class="n">527.1</td><td class="n">329.1</td><td class="n">378.5</td><td class="n">752 (677–821)</td></tr>
 <tr><td><span class="pk">GMI ultrafast</span></td><td class="n">4/4</td><td class="n">2.838</td><td class="n">0.245</td><td class="n">710.5</td><td class="n">714.6</td><td class="n">403.4</td><td class="n">633.5</td><td class="n">48 (45–52)</td></tr>
 </tbody></table></div>
   <p class="footnote">
-  The ultrafast row is the clearest demonstration of the buffering caveat: only ~45&ndash;52 content chunks carried ~1.3&ndash;1.5k tokens, so its after-first rate (~710) far overstates real delivery; its end-to-end median is 403.4, with one run as low as 194. Its TTFT was also bimodal (one run at 0.245&nbsp;s, the rest ~2.4&ndash;5.4&nbsp;s).
+  The ultrafast row shows the caveat: ~45&ndash;52 content chunks carried ~1.4&ndash;1.6k tokens, so its after-first rate (~710) overstates delivery; its end-to-end median is 403.4, one run as low as 194. TTFT was bimodal: two runs at 0.245 and 0.389&nbsp;s, two at ~5.3&ndash;5.4&nbsp;s.
   </p>
 </section>
 
 <section id="notes">
-  <p class="tag">08 &middot; notes</p>
+  <p class="tag">09 &middot; notes</p>
   <h2>Notes and limitations</h2>
   <ul class="plain">
-    <li><strong>Baseten was not tested</strong> and appears nowhere in the data.</li>
-    <li><strong>Mode definitions:</strong> <em>normal</em> = provider's standard endpoint; <em>fast</em> = OpenRouter fast-tagged endpoint (OpenRouter has fast tags, not ultrafast); <em>ultrafast</em> = GMI's ultrafast model, the only ultrafast offering tested. The requested GMI <code>fast</code> service tier behaved like normal and is shown, but not ranked separately.</li>
-    <li><strong>Partial data:</strong> Modal's standard OpenRouter endpoint returned HTTP 429 on 2 of 4 explanation runs (rate-limited upstream); no retries were made and its medians there cover 2 runs. Everything else completed all runs (GMI 30/30, OpenRouter fast 50/50, follow-up 86/88).</li>
-    <li><strong>Burst delivery:</strong> as above, tok/s after the first token overstates delivery for buffered-then-burst providers; GMI ultrafast behaved that way on the explanation prompt (and on the novel prompt, where only ~45&ndash;52 chunks carried the whole answer).</li>
-    <li><strong>Not ranked:</strong> an exploratory OpenRouter default-routing run (<code>openrouter-providers.jsonl</code>) in which the serving provider changed from run to run; it is included in the repository as raw data only.</li>
-    <li><strong>Scope:</strong> one day (10 Dec 2026), one client and network, 4&ndash;5 runs per prompt, no confidence intervals, fixed <code>max_tokens: 256</code> and temperature 0. Provider performance changes over time; treat this as a snapshot.</li>
-    <li><strong>Privacy:</strong> the GMI endpoint URL is kept private at GMI's request. It appears nowhere in this repository; the scripts read it from a <code>GMI_BASE_URL</code> environment variable at run time. No API keys are stored in the repository.</li>
+    <li><strong>Baseten was not tested.</strong></li>
+    <li><strong>Modes:</strong> <em>normal</em> = the provider's standard endpoint; <em>fast</em> = OpenRouter fast tag (no ultrafast tag exists); <em>ultrafast</em> = GMI's ultrafast model, the only one tested. The requested GMI <code>fast</code> tier behaved like normal: shown, not ranked.</li>
+    <li><strong>Partial data:</strong> the Modal standard route returned HTTP 429 on 2 of 4 explanation runs; no retries. All other routes completed every run (GMI 30/30, OpenRouter fast 50/50, follow-up 86/88).</li>
+    <li><strong>Burst delivery:</strong> after-first tok/s runs high for buffered-then-burst providers; see the head-to-head caveat.</li>
+    <li><strong>Not ranked:</strong> an exploratory default-routing run (<code>openrouter-providers.jsonl</code>) where the serving provider changed per run; raw data only.</li>
+    <li><strong>Scope:</strong> one day (10 Dec 2026), one client and network, 4&ndash;5 runs per prompt, no confidence intervals, fixed <code>max_tokens: 256</code> and temperature 0. A snapshot, not a trend.</li>
+    <li><strong>Privacy:</strong> the GMI endpoint URL stays private at GMI's request and appears nowhere in this repository; scripts read it from <code>GMI_BASE_URL</code>. No API keys in the repository.</li>
   </ul>
 </section>
 
 <section id="data">
-  <p class="tag">09 &middot; data</p>
+  <p class="tag">10 &middot; data</p>
   <h2>Data and scripts</h2>
-  <p class="lede">Raw results (one JSON object per line, one line per run) and the scripts that produced them are in the repository:</p>
+  <p class="lede">Raw results (one JSON object per line) and the scripts behind them:</p>
   <ul class="plain">
-    <li>Raw data: <a href="https://github.com/zeke-cmd/dsv4-speed-benchmark/blob/main/gmi.jsonl">gmi.jsonl</a>, <a href="https://github.com/zeke-cmd/dsv4-speed-benchmark/blob/main/openrouter-fast.jsonl">openrouter-fast.jsonl</a>, <a href="https://github.com/zeke-cmd/dsv4-speed-benchmark/blob/main/followup.jsonl">followup.jsonl</a>, <a href="https://github.com/zeke-cmd/dsv4-speed-benchmark/blob/main/results.jsonl">results.jsonl</a>, <a href="https://github.com/zeke-cmd/dsv4-speed-benchmark/blob/main/openrouter-providers.jsonl">openrouter-providers.jsonl</a></li>
+    <li>Data: <a href="https://github.com/zeke-cmd/dsv4-speed-benchmark/blob/main/gmi.jsonl">gmi.jsonl</a>, <a href="https://github.com/zeke-cmd/dsv4-speed-benchmark/blob/main/openrouter-fast.jsonl">openrouter-fast.jsonl</a>, <a href="https://github.com/zeke-cmd/dsv4-speed-benchmark/blob/main/followup.jsonl">followup.jsonl</a>, <a href="https://github.com/zeke-cmd/dsv4-speed-benchmark/blob/main/results.jsonl">results.jsonl</a>, <a href="https://github.com/zeke-cmd/dsv4-speed-benchmark/blob/main/openrouter-providers.jsonl">openrouter-providers.jsonl</a></li>
     <li>Scripts: <a href="https://github.com/zeke-cmd/dsv4-speed-benchmark/blob/main/bench.py">bench.py</a>, <a href="https://github.com/zeke-cmd/dsv4-speed-benchmark/blob/main/gmi_bench.py">gmi_bench.py</a>, <a href="https://github.com/zeke-cmd/dsv4-speed-benchmark/blob/main/or_fast_finish.py">or_fast_finish.py</a>, <a href="https://github.com/zeke-cmd/dsv4-speed-benchmark/blob/main/followup_bench.py">followup_bench.py</a></li>
-    <li>Verification: <a href="https://github.com/zeke-cmd/dsv4-speed-benchmark/blob/main/analyze.py">analyze.py</a> recomputes every table on this page from the raw files (<code>python3 analyze.py</code>).</li>
-    <li>Working notes: <a href="https://github.com/zeke-cmd/dsv4-speed-benchmark/blob/main/SUMMARY.md">SUMMARY.md</a> &middot; Method details: <a href="https://github.com/zeke-cmd/dsv4-speed-benchmark/blob/main/METHODS.md">METHODS.md</a> &middot; Repository: <a href="https://github.com/zeke-cmd/dsv4-speed-benchmark">github.com/zeke-cmd/dsv4-speed-benchmark</a></li>
+    <li>Verification: <a href="https://github.com/zeke-cmd/dsv4-speed-benchmark/blob/main/analyze.py">analyze.py</a> recomputes every table here from the raw files (<code>python3 analyze.py</code>).</li>
+    <li>Notes: <a href="https://github.com/zeke-cmd/dsv4-speed-benchmark/blob/main/SUMMARY.md">SUMMARY.md</a> &middot; Method: <a href="https://github.com/zeke-cmd/dsv4-speed-benchmark/blob/main/METHODS.md">METHODS.md</a> &middot; Repository: <a href="https://github.com/zeke-cmd/dsv4-speed-benchmark">github.com/zeke-cmd/dsv4-speed-benchmark</a></li>
   </ul>
 </section>
 
 <footer>
-  Charts are drawn from the raw JSONL data and match the tables above; <code>analyze.py</code> recomputes every published value (<code>python3 analyze.py</code>).
-  This page is a single static file with no JavaScript and no CDN loads: the Geist fonts and the provider logos are local files, so it works offline.
+  Charts are drawn from the raw JSONL data and match the tables above. One static file, no JavaScript, no CDN: the Geist fonts and the provider logos are local files, so it works offline.
 </footer>
 
 </div>
 </body>
 </html>
-

@@ -41,13 +41,13 @@ All requests were streamed. Per run:
 
 Medians are over successful runs only, per target and per prompt. Each headline ranking is the **average of the two shared-prompt medians**. `analyze.py` recomputes every published table from the raw JSONL files.
 
-**Why both metrics matter:** tok/s after the first token overstates delivery when a provider buffers the answer and then sends it in a burst: GMI ultrafast did that on the explanation prompt (four of five runs waited ~5.3–5.5 s for the first token, then delivered nearly the whole ~200-token answer within ~0.3 s). End-to-end tok/s includes the wait and is the more honest "time until I have the answer" measure; the after-first-token figure describes steady-state generation once tokens are actually flowing. Compare providers on both.
+**Why both metrics matter:** tok/s after the first token overstates delivery when a provider buffers the answer and then sends it in a burst: GMI ultrafast did that on the explanation prompt (four of five runs waited ~5.3–5.5 s for the first token, then delivered nearly the whole ~200-token answer within ~0.3 s). End-to-end tok/s includes the wait and measures "time until I have the answer"; the after-first-token figure describes steady-state generation once tokens are flowing.
 
 ## Failure handling
 
 - No retries: failed runs stay failed in the raw data; medians cover successful runs.
 - Modal's standard OpenRouter endpoint returned HTTP 429 ("temporarily rate-limited upstream") on 2 of 4 escapement runs, so its escapement medians cover the 2 successful runs. All other targets completed all runs.
-- GMI: 30/30 shared-prompt runs succeeded. OpenRouter fast routes: 50/50. Follow-up file: 86/88 (the two failures are the Modal 429s above); one GMI normal novel run hit the 1800-token cap.
+- GMI: 30/30 shared-prompt runs succeeded. OpenRouter fast routes: 50/50. Follow-up file: 86/88, the two failures being the Modal 429s above; one GMI normal novel run hit the 1800-token cap.
 
 ## Provenance notes
 
@@ -57,8 +57,8 @@ Medians are over successful runs only, per target and per prompt. Each headline 
 
 ## Limitations
 
-- One day, one client, one network, one geographic vantage point; no repetition across days.
+- One day, one client, one network, one geographic vantage point.
 - Small samples (4–5 runs per prompt); medians, not confidence intervals.
 - Fixed `max_tokens: 256` and temperature 0; the median-gap runs are capped generations, the escapement runs are natural completions, so per-prompt tok/s numbers are not comparable across prompts: only the like-for-like averages are ranked.
 - The novel prompt differs from the shared prompts (longer cap, reasoning on, GMI only) and is reported separately, not ranked.
-- Provider performance can change at any time; treat this as a snapshot of 10 December 2026.
+- Provider performance can change at any time.
